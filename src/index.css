@@ -3,12 +3,18 @@
 @import "shadcn/tailwind.css";
 
 @theme {
-  --color-krim: #FFF8EC;
-  --color-aren: #7A3E1D;
-  --color-terracotta: #C65D2E;
-  --color-kelor: #4A6741;
-  --color-emas: #D9A441;
-  --color-tinta: #2B211A;
+  --color-krim: #f4f1e8;
+  --color-kertas: #fcfaf3;
+  --color-daun: #3f5a46;
+  --color-daun-tua: #273b2e;
+  --color-daun-muda: #e5ebe1;
+  --color-kelor: #61795f;
+  --color-tanah: #7f5a3c;
+  --color-aren: #273b2e;
+  --color-terracotta: #8a4b32;
+  --color-emas: #b99a5b;
+  --color-tinta: #23261f;
+  --color-garis: #e1ddd0;
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
@@ -41,25 +47,25 @@
 }
 
 :root {
-  --background: #FFF8EC;
-  --foreground: #2B211A;
-  --card: #FFFDF8;
-  --card-foreground: #2B211A;
-  --popover: #FFFDF8;
-  --popover-foreground: #2B211A;
-  --primary: #7A3E1D;
-  --primary-foreground: #FFF8EC;
-  --secondary: #F4E8D4;
-  --secondary-foreground: #2B211A;
-  --muted: #F4E8D4;
-  --muted-foreground: #5C493C;
-  --accent: #F4E8D4;
-  --accent-foreground: #7A3E1D;
-  --destructive: #B42318;
-  --border: #E5D4BC;
-  --input: #D8C2A4;
-  --ring: #C65D2E;
-  --radius: 0.75rem;
+  --background: #f4f1e8;
+  --foreground: #23261f;
+  --card: #fcfaf3;
+  --card-foreground: #23261f;
+  --popover: #fcfaf3;
+  --popover-foreground: #23261f;
+  --primary: #3f5a46;
+  --primary-foreground: #f8f5ec;
+  --secondary: #e9e6da;
+  --secondary-foreground: #23261f;
+  --muted: #ece9de;
+  --muted-foreground: #6d6c60;
+  --accent: #e5ebe1;
+  --accent-foreground: #273b2e;
+  --destructive: #a83a32;
+  --border: #e1ddd0;
+  --input: #d5d1c2;
+  --ring: #61795f;
+  --radius: 0.875rem;
 }
 
 @layer base {
@@ -70,6 +76,36 @@
     @apply font-sans scroll-smooth;
   }
   body {
-    @apply bg-krim text-tinta font-sans text-[16px] leading-[1.6] antialiased;
+    @apply bg-krim text-tinta font-sans text-[16px] leading-[1.65] antialiased;
+    background-image: radial-gradient(
+      rgba(39, 59, 46, 0.055) 0.55px,
+      transparent 0.55px
+    );
+    background-size: 22px 22px;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: var(--color-daun);
+    color: var(--color-krim);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-daun);
   }
 }

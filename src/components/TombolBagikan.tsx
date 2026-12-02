@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Share2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 interface TombolBagikanProps {
   judul: string
@@ -53,7 +54,10 @@ export function TombolBagikan({
         type="button"
         variant={variant}
         onClick={bagikan}
-        className="min-h-11 gap-2 px-4 font-semibold text-aren"
+        className={cn(
+          'min-h-11 gap-2 px-4 font-semibold',
+          (variant === 'outline' || variant === 'ghost') && 'text-daun-tua'
+        )}
       >
         <Share2 className="size-4 shrink-0" aria-hidden="true" />
         <span>{label}</span>
@@ -62,7 +66,7 @@ export function TombolBagikan({
         <span
           role="status"
           aria-live="polite"
-          className="text-xs font-semibold text-kelor"
+          className="text-xs font-semibold text-daun"
         >
           {status}
         </span>
