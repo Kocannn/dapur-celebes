@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { List, UtensilsCrossed } from 'lucide-react'
+import { PemisahOrnamen } from '@/components/PemisahOrnamen'
 import {
   Accordion,
   AccordionContent,
@@ -8,10 +9,12 @@ import {
 } from '@/components/ui/accordion'
 import { buttonVariants } from '@/components/ui/button'
 import { useDataEbook } from '@/lib/data-context'
+import { useMetaHalaman } from '@/lib/useMetaHalaman'
 import { cn } from '@/lib/utils'
 
 export function Tentang() {
   const { site } = useDataEbook()
+  useMetaHalaman(`Tentang — ${site.judul}`, site.tentang.alasanEbook)
   const gambarHampers = site.gambarSampul ?? '/ilustrasi/sampul.svg'
   const adaWhatsapp = site.kontak.whatsapp.trim() !== ''
   const adaInstagram = site.kontak.instagram.trim() !== ''
@@ -50,7 +53,7 @@ export function Tentang() {
         </div>
       </section>
 
-      <hr className="border-emas/40" />
+      <PemisahOrnamen />
 
       <section aria-labelledby="judul-isi-hampers" className="space-y-3">
         <h2
@@ -94,7 +97,7 @@ export function Tentang() {
         </Accordion>
       </section>
 
-      <hr className="border-emas/40" />
+      <PemisahOrnamen />
 
       <section
         aria-labelledby="judul-pesan"

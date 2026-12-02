@@ -1,78 +1,29 @@
-# React + TypeScript + Vite
+# Ebook Resep Kuliner Sulawesi (`dapur-celebes`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website ebook resep statis (frontend-only) sebagai pendamping hampers **kue bagea** dan **gula semut**. Dibangun dengan Vite, React, TypeScript, Tailwind CSS v4, shadcn/ui, `lucide-react`, dan `react-router-dom`. Tanpa login, tanpa backend — seluruh konten dibaca dari `public/recipes.json` dan `public/site.json`.
 
-Currently, two official plugins are available:
+## Perintah Utama
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install        # Pasang dependensi
+npm run dev        # Jalankan server pengembangan lokal
+npm run validate   # Validasi skema recipes.json & site.json
+npm run lint       # Pemeriksaan ESLint
+npm run build      # Kompilasi TypeScript & build produksi ke dist/
+npm run preview    # Pratinjau hasil build produksi lokal
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Struktur Penting
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `public/recipes.json` — satu-satunya sumber data resep.
+- `public/site.json` — judul ebook, teks halaman tentang, dan kontak publik.
+- `public/_redirects` — aturan SPA fallback untuk Netlify (`/* /index.html 200`).
+- `public/sitemap.xml` — sitemap statis rute terbit.
+- `public/ilustrasi/` — ilustrasi pengganti resmi selama foto asli belum tersedia.
+- `scripts/validate-resep.mjs` — skrip validasi data sebelum deploy.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Dokumentasi Pengelola
 
-```
+- [Panduan Pengelola (edit JSON, ganti foto, deploy)](docs/panduan-pengelola.md)
+- [Catatan Kurasi Data Resep](docs/kurasi.md)
+- [Daftar Periksa Uji Penerimaan & Rilis QR](docs/uji-penerimaan.md)

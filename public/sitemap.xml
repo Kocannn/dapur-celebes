@@ -1,7 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Ganti https://GANTI-DENGAN-URL-NETLIFY.netlify.app dengan URL produksi Netlify final -->
+<!--
+  Ganti https://GANTI-DENGAN-URL-NETLIFY.netlify.app dengan URL produksi Netlify final.
+  Perbarui berkas ini setiap kali resep baru diterbitkan di public/recipes.json.
+  Catatan: sup-ubi-khas-palu sengaja tidak dicantumkan karena berstatus belum-lengkap.
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://GANTI-DENGAN-URL-NETLIFY.netlify.app/</loc>
+  </url>
+  <url>
+    <loc>https://GANTI-DENGAN-URL-NETLIFY.netlify.app/daftar-isi</loc>
+  </url>
+  <url>
+    <loc>https://GANTI-DENGAN-URL-NETLIFY.netlify.app/tentang</loc>
+  </url>
+  <url>
+    <loc>https://GANTI-DENGAN-URL-NETLIFY.netlify.app/resep/tobaro-dange-sagu</loc>
+  </url>
+  <url>
+    <loc>https://GANTI-DENGAN-URL-NETLIFY.netlify.app/resep/tobaro-dange-ketan-hitam</loc>
+  </url>
+  <url>
+    <loc>https://GANTI-DENGAN-URL-NETLIFY.netlify.app/resep/bubur-kaili</loc>
+  </url>
+  <url>
+    <loc>https://GANTI-DENGAN-URL-NETLIFY.netlify.app/resep/bolu-paranggi</loc>
+  </url>
+  <url>
+    <loc>https://GANTI-DENGAN-URL-NETLIFY.netlify.app/resep/sarabba</loc>
   </url>
 </urlset>

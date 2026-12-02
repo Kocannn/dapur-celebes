@@ -6,6 +6,7 @@ import { KartuResep } from '@/components/KartuResep'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useDataEbook } from '@/lib/data-context'
+import { useMetaHalaman } from '@/lib/useMetaHalaman'
 import { KATEGORI } from '@/types/resep'
 
 function normalisasi(teks: string): string {
@@ -13,7 +14,11 @@ function normalisasi(teks: string): string {
 }
 
 export function DaftarIsi() {
-  const { daftarResep } = useDataEbook()
+  const { daftarResep, site } = useDataEbook()
+  useMetaHalaman(
+    `Daftar Isi — ${site.judul}`,
+    `Telusuri ${daftarResep.length} resep kuliner tradisional Sulawesi dalam ${site.judul}.`
+  )
   const [searchParams, setSearchParams] = useSearchParams()
   const daftarRef = useRef<HTMLDivElement>(null)
 

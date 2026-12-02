@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { List } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
+import { useDataEbook } from '@/lib/data-context'
+import { useMetaHalaman } from '@/lib/useMetaHalaman'
 import { cn } from '@/lib/utils'
 
 interface TidakDitemukanProps {
@@ -12,6 +14,9 @@ export function TidakDitemukan({
   judul = 'Halaman tidak ditemukan',
   pesan = 'Alamat yang Anda buka tidak tersedia di ebook resep ini.',
 }: TidakDitemukanProps) {
+  const { site } = useDataEbook()
+  useMetaHalaman(`${judul} — ${site.judul}`, pesan)
+
   return (
     <div className="mx-auto max-w-[680px] space-y-4 px-4 py-14 text-center">
       <h1 className="font-display text-2xl font-semibold text-aren sm:text-3xl">

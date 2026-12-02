@@ -3,17 +3,38 @@ import { Clock, Users } from 'lucide-react'
 import { ChecklistBahan } from '@/components/ChecklistBahan'
 import { LangkahResep } from '@/components/LangkahResep'
 import { NavigasiResep } from '@/components/NavigasiResep'
+import { PemisahOrnamen } from '@/components/PemisahOrnamen'
 import { TombolBagikan } from '@/components/TombolBagikan'
 import { Badge } from '@/components/ui/badge'
 import { useDataEbook } from '@/lib/data-context'
 import { WARNA_KATEGORI } from '@/lib/kategori'
+import { useMetaHalaman } from '@/lib/useMetaHalaman'
 import { TidakDitemukan } from '@/pages/TidakDitemukan'
 
 export function DetailResep() {
   const { id } = useParams<{ id: string }>()
-  const { semuaResep, daftarResep } = useDataEbook()
+  const { semuaResep, daftarResep, site } = useDataEbook()
 
   const entriMentah = semuaResep.find((item) => item.id === id)
+  const indeksTerbit =
+    entriMentah && entriMentah.statusKonten !== 'belum-lengkap'
+      ? daftarResep.findIndex((item) => item.id === entriMentah.id)
+      : -1
+  const resepAktif = indeksTerbit !== -1 ? daftarResep[indeksTerbit] : null
+
+  const judulMeta = resepAktif
+    ? `${resepAktif.judul} — ${site.judul}`
+    : entriMentah?.statusKonten === 'belum-lengkap'
+      ? `Resep belum tersedia — ${site.judul}`
+      : `Halaman tidak ditemukan — ${site.judul}`
+  const deskripsiMeta = resepAktif
+    ? resepAktif.deskripsi
+    : entriMentah?.statusKonten === 'belum-lengkap'
+      ? 'Isi resep ini sedang dilengkapi dan belum dapat dibaca saat ini.'
+      : 'Alamat resep yang Anda buka tidak tersedia.'
+
+  useMetaHalaman(judulMeta, deskripsiMeta)
+
   if (!entriMentah) {
     return <TidakDitemukan />
   }
@@ -27,12 +48,11 @@ export function DetailResep() {
     )
   }
 
-  const indeksTerbit = daftarResep.findIndex((item) => item.id === entriMentah.id)
-  if (indeksTerbit === -1) {
+  if (!resepAktif) {
     return <TidakDitemukan />
   }
 
-  const resep = daftarResep[indeksTerbit]
+  const resep = resepAktif
   const nomorTeks = String(indeksTerbit + 1).padStart(2, '0')
   const sebelumnya = indeksTerbit > 0 ? daftarResep[indeksTerbit - 1] : null
   const berikutnya =
@@ -106,7 +126,7 @@ export function DetailResep() {
         </div>
       </header>
 
-      <hr className="border-emas/40" />
+      <PemisahOrnamen />
 
       <section aria-labelledby="judul-bahan" className="space-y-3">
         <h2
@@ -122,7 +142,7 @@ export function DetailResep() {
         />
       </section>
 
-      <hr className="border-emas/40" />
+      <PemisahOrnamen />
 
       <section aria-labelledby="judul-langkah" className="space-y-4">
         <h2
@@ -197,7 +217,7 @@ export function DetailResep() {
         />
       </div>
 
-      <hr className="border-emas/40" />
+      <PemisahOrnamen />
 
       <NavigasiResep sebelumnya={sebelumnya} berikutnya={berikutnya} />
     </article>

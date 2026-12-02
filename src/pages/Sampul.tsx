@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom'
 import { BookOpen, ChefHat } from 'lucide-react'
 import { KartuResep } from '@/components/KartuResep'
+import { PemisahOrnamen } from '@/components/PemisahOrnamen'
 import { TombolBagikan } from '@/components/TombolBagikan'
 import { buttonVariants } from '@/components/ui/button'
 import { useDataEbook } from '@/lib/data-context'
+import { useMetaHalaman } from '@/lib/useMetaHalaman'
 import { cn } from '@/lib/utils'
 
 export function Sampul() {
   const { daftarResep, site } = useDataEbook()
+  useMetaHalaman(site.judul, site.deskripsiSitus)
 
   const jumlahResep = daftarResep.length
   const jumlahAsal = new Set(daftarResep.map((r) => r.asal)).size
@@ -90,7 +93,9 @@ export function Sampul() {
         </div>
       </section>
 
-      <hr className="my-8 border-emas/40" />
+      <div className="my-8">
+        <PemisahOrnamen />
+      </div>
 
       <section aria-labelledby="cuplikan-resep" className="space-y-4">
         <div className="flex items-baseline justify-between gap-2">

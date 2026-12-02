@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <rect width="1200" height="630" fill="#FFF8EC"/>
+  <rect x="36" y="36" width="1128" height="558" rx="24" fill="#7A3E1D"/>
+  <rect x="56" y="56" width="1088" height="518" rx="18" stroke="#D9A441" stroke-width="2" opacity="0.7"/>
+  <g opacity="0.16" stroke="#FFF8EC" stroke-width="2">
+    <path d="M56 140 Q 200 90 344 140 T 632 140 T 920 140 T 1144 140"/>
+    <path d="M56 490 Q 200 440 344 490 T 632 490 T 920 490 T 1144 490"/>
+  </g>
+  <text x="600" y="210" text-anchor="middle" fill="#D9A441" font-family="sans-serif" font-size="24" font-weight="600" letter-spacing="6">EBOOK RESEP</text>
+  <text x="600" y="295" text-anchor="middle" fill="#FFF8EC" font-family="Georgia, serif" font-size="64" font-weight="700">Kuliner Sulawesi</text>
+  <line x1="440" y1="335" x2="760" y2="335" stroke="#D9A441" stroke-width="2"/>
+  <text x="600" y="395" text-anchor="middle" fill="#FFF8EC" font-family="sans-serif" font-size="28" opacity="0.92">Resep tradisional Palu, Kaili, Mandar &amp; Makassar</text>
+  <text x="600" y="445" text-anchor="middle" fill="#D9A441" font-family="sans-serif" font-size="24" font-weight="600">Pendamping Hampers Bagea &amp; Gula Semut</text>
+</svg>
