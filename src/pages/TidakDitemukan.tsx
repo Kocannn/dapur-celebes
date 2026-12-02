@@ -51,7 +51,7 @@ export function TidakDitemukan({
             "min-h-11 px-5 font-semibold text-daun-tua",
           )}
         >
-          Buka Sampul
+          Buka Beranda
         </Link>
       </div>
     </div>

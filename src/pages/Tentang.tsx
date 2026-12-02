@@ -1,29 +1,29 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   AtSign,
   ChevronRight,
   List,
   MessageCircle,
-} from 'lucide-react'
-import { buttonVariants } from '@/components/ui/button'
-import { useDataEbook } from '@/lib/data-context'
-import { useMetaHalaman } from '@/lib/useMetaHalaman'
-import { cn } from '@/lib/utils'
+} from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { useDataEbook } from "@/lib/data-context";
+import { useMetaHalaman } from "@/lib/useMetaHalaman";
+import { cn } from "@/lib/utils";
 
 export function Tentang() {
-  const { site } = useDataEbook()
-  useMetaHalaman(`Tentang — ${site.judul}`, site.tentang.alasanEbook)
-  const gambarHampers = site.gambarSampul ?? '/ilustrasi/sampul.svg'
-  const { cookies, gulaSemut, ringkasan } = site.tentang.isiHampers
-  const whatsapp = site.kontak.whatsapp.trim()
-  const instagram = site.kontak.instagram.trim()
-  const adaWhatsapp = whatsapp !== ''
-  const adaInstagram = instagram !== ''
+  const { site } = useDataEbook();
+  useMetaHalaman(`Tentang — ${site.judul}`, site.tentang.alasanEbook);
+  const gambarHampers = site.gambarSampul ?? "/ilustrasi/sampul.svg";
+  const { cookies, gulaSemut, ringkasan } = site.tentang.isiHampers;
+  const whatsapp = site.kontak.whatsapp.trim();
+  const instagram = site.kontak.instagram.trim();
+  const adaWhatsapp = whatsapp !== "";
+  const adaInstagram = instagram !== "";
 
-  const tautanInstagram = instagram.startsWith('http')
+  const tautanInstagram = instagram.startsWith("http")
     ? instagram
-    : `https://instagram.com/${instagram.replace(/^@/, '')}`
+    : `https://instagram.com/${instagram.replace(/^@/, "")}`;
 
   return (
     <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
@@ -43,13 +43,13 @@ export function Tentang() {
               {site.deskripsiSitus}
             </p>
 
-            <figure className="overflow-hidden rounded-[2rem] border border-border bg-daun-muda shadow-[0_30px_60px_-40px_rgba(39,59,46,0.55)]">
+            <figure className="overflow-hidden rounded-4xl border border-border bg-daun-muda shadow-[0_30px_60px_-40px_rgba(39,59,46,0.55)]">
               <img
                 src={gambarHampers}
                 alt={`Ilustrasi ${site.namaProyek}`}
                 width={800}
                 height={450}
-                className="aspect-[16/9] max-h-[420px] w-full object-cover"
+                className="aspect-video max-h-105 w-full object-cover"
               />
             </figure>
 
@@ -73,11 +73,11 @@ export function Tentang() {
 
             <div className="grid gap-5 lg:grid-cols-2">
               <article className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-kertas">
-                <div className="relative aspect-[2/1] overflow-hidden bg-daun-muda">
+                <div className="relative aspect-2/1 overflow-hidden bg-daun-muda">
                   <img
                     src={cookies.gambar}
                     alt={`Ilustrasi sementara pilihan cookies ${cookies.pilihan.join(
-                      ' atau '
+                      " atau ",
                     )}`}
                     width={800}
                     height={400}
@@ -168,7 +168,7 @@ export function Tentang() {
           </section>
 
           <section id="kontak" className="scroll-mt-24">
-            <div className="relative overflow-hidden rounded-[2rem] bg-daun p-7 text-krim sm:p-9">
+            <div className="relative overflow-hidden rounded-4xl bg-daun p-7 text-krim sm:p-9">
               <div
                 aria-hidden="true"
                 className="absolute -top-20 -right-16 size-56 rounded-full border border-krim/15"
@@ -226,7 +226,7 @@ export function Tentang() {
 
           <section
             aria-label="Penutup"
-            className="rounded-[2rem] border border-border bg-kertas p-8 text-center sm:p-10"
+            className="rounded-4xl border border-border bg-kertas p-8 text-center sm:p-10"
           >
             <p className="mx-auto max-w-xl font-display text-2xl font-semibold leading-snug text-daun-tua sm:text-3xl">
               {site.tentang.terimaKasih}
@@ -235,8 +235,8 @@ export function Tentang() {
               <Link
                 to="/daftar-isi"
                 className={cn(
-                  buttonVariants({ variant: 'default' }),
-                  'min-h-11 gap-2 px-5 font-semibold'
+                  buttonVariants({ variant: "default" }),
+                  "min-h-11 gap-2 px-5 font-semibold",
                 )}
               >
                 <List className="size-4" aria-hidden="true" />
@@ -323,5 +323,5 @@ export function Tentang() {
         </aside>
       </div>
     </div>
-  )
+  );
 }

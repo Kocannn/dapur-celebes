@@ -1,21 +1,21 @@
-import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, BookOpen, Leaf } from 'lucide-react'
-import { KartuResep } from '@/components/KartuResep'
-import { TombolBagikan } from '@/components/TombolBagikan'
-import { buttonVariants } from '@/components/ui/button'
-import { useDataEbook } from '@/lib/data-context'
-import { useMetaHalaman } from '@/lib/useMetaHalaman'
-import { cn } from '@/lib/utils'
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, BookOpen, Leaf } from "lucide-react";
+import { KartuResep } from "@/components/KartuResep";
+import { TombolBagikan } from "@/components/TombolBagikan";
+import { buttonVariants } from "@/components/ui/button";
+import { useDataEbook } from "@/lib/data-context";
+import { useMetaHalaman } from "@/lib/useMetaHalaman";
+import { cn } from "@/lib/utils";
 
 export function Sampul() {
-  const { daftarResep, site } = useDataEbook()
-  useMetaHalaman(site.judul, site.deskripsiSitus)
+  const { daftarResep, site } = useDataEbook();
+  useMetaHalaman(site.judul, site.deskripsiSitus);
 
-  const jumlahResep = daftarResep.length
-  const jumlahAsal = new Set(daftarResep.map((r) => r.asal)).size
-  const jumlahKategori = new Set(daftarResep.map((r) => r.kategori)).size
-  const cuplikan = daftarResep.slice(0, 3)
-  const gambarSampul = site.gambarSampul ?? '/ilustrasi/sampul.svg'
+  const jumlahResep = daftarResep.length;
+  const jumlahAsal = new Set(daftarResep.map((r) => r.asal)).size;
+  const jumlahKategori = new Set(daftarResep.map((r) => r.kategori)).size;
+  const cuplikan = daftarResep.slice(0, 3);
+  const gambarSampul = site.gambarSampul ?? "/ilustrasi/sampul.svg";
 
   return (
     <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
@@ -47,8 +47,8 @@ export function Sampul() {
                 <Link
                   to="/daftar-isi"
                   className={cn(
-                    buttonVariants({ variant: 'default' }),
-                    'group min-h-12 gap-2 px-6 text-sm font-semibold shadow-[0_14px_30px_-16px_rgba(39,59,46,0.8)]'
+                    buttonVariants({ variant: "default" }),
+                    "group min-h-12 gap-2 px-6 text-sm font-semibold shadow-[0_14px_30px_-16px_rgba(39,59,46,0.8)]",
                   )}
                 >
                   <BookOpen className="size-4" aria-hidden="true" />
@@ -98,15 +98,15 @@ export function Sampul() {
             <figure className="relative mx-auto w-full max-w-md md:max-w-none">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] bg-daun/10"
+                className="absolute inset-0 translate-x-3 translate-y-3 rounded-4xl bg-daun/10"
               />
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-kertas p-2 shadow-[0_35px_70px_-35px_rgba(39,59,46,0.55)]">
+              <div className="relative overflow-hidden rounded-4xl border border-white/70 bg-kertas p-2 shadow-[0_35px_70px_-35px_rgba(39,59,46,0.55)]">
                 <img
                   src={gambarSampul}
                   alt={`Ilustrasi sampul ${site.judul}`}
                   width={800}
                   height={450}
-                  className="aspect-[4/3] w-full rounded-[1.55rem] object-cover"
+                  className="aspect-4/3 w-full rounded-[1.55rem] object-cover"
                 />
               </div>
               <figcaption className="mt-4 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -154,7 +154,7 @@ export function Sampul() {
 
           <section
             aria-labelledby="ajakan-tentang"
-            className="relative overflow-hidden rounded-[2rem] bg-daun p-7 text-krim sm:p-10"
+            className="relative overflow-hidden rounded-4xl bg-daun p-7 text-krim sm:p-10"
           >
             <div
               aria-hidden="true"
@@ -178,8 +178,8 @@ export function Sampul() {
                 Cerita di balik hampers
               </h2>
               <p className="max-w-xl text-pretty text-sm leading-7 text-krim/80 sm:text-base">
-                Kenali pilihan cookies Baruasa atau Bagea Kacang, dua varian gula
-                semut Original dan Jahe, serta kisah proyek sosial yang
+                Kenali pilihan cookies Baruasa atau Bagea Kacang, dua varian
+                gula semut Original dan Jahe, serta kisah proyek sosial yang
                 menghadirkan ebook pendamping ini.
               </p>
               <Link
@@ -263,5 +263,5 @@ export function Sampul() {
         </aside>
       </div>
     </div>
-  )
+  );
 }
