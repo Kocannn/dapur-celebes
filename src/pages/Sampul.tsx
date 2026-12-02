@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { BookOpen, ChefHat } from 'lucide-react'
 import { KartuResep } from '@/components/KartuResep'
+import { TombolBagikan } from '@/components/TombolBagikan'
 import { buttonVariants } from '@/components/ui/button'
 import { useDataEbook } from '@/lib/data-context'
 import { cn } from '@/lib/utils'
@@ -68,7 +69,7 @@ export function Sampul() {
           </div>
         </dl>
 
-        <div className="flex flex-col items-center gap-2 pt-1">
+        <div className="flex flex-col items-center gap-3 pt-1">
           <Link
             to="/daftar-isi"
             className={cn(
@@ -79,6 +80,13 @@ export function Sampul() {
             <BookOpen className="size-5" aria-hidden="true" />
             Mulai Membaca
           </Link>
+          <TombolBagikan
+            judul={site.judul}
+            teks={site.subjudul}
+            url={`${window.location.origin}/`}
+            label="Bagikan ebook"
+            variant="ghost"
+          />
         </div>
       </section>
 

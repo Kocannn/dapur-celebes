@@ -3,6 +3,7 @@ import { useDataEbook } from '@/lib/data-context'
 
 export function KakiSitus() {
   const { site } = useDataEbook()
+  const adaWhatsapp = site.kontak.whatsapp.trim() !== ''
 
   return (
     <footer className="mt-12 border-t border-emas/40 bg-secondary/45">
@@ -29,6 +30,16 @@ export function KakiSitus() {
           >
             Tentang Hampers &amp; Proyek
           </Link>
+          {adaWhatsapp && (
+            <a
+              href={`https://wa.me/${site.kontak.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center font-semibold text-aren underline-offset-4 hover:underline"
+            >
+              WhatsApp Pengelola
+            </a>
+          )}
         </nav>
       </div>
     </footer>

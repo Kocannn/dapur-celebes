@@ -1,7 +1,9 @@
 import { useParams } from 'react-router-dom'
 import { Clock, Users } from 'lucide-react'
+import { ChecklistBahan } from '@/components/ChecklistBahan'
 import { LangkahResep } from '@/components/LangkahResep'
 import { NavigasiResep } from '@/components/NavigasiResep'
+import { TombolBagikan } from '@/components/TombolBagikan'
 import { Badge } from '@/components/ui/badge'
 import { useDataEbook } from '@/lib/data-context'
 import { WARNA_KATEGORI } from '@/lib/kategori'
@@ -94,6 +96,14 @@ export function DetailResep() {
             )}
           </div>
         )}
+
+        <div className="pt-1">
+          <TombolBagikan
+            judul={resep.judul}
+            teks={resep.deskripsi}
+            label="Bagikan resep"
+          />
+        </div>
       </header>
 
       <hr className="border-emas/40" />
@@ -105,11 +115,11 @@ export function DetailResep() {
         >
           Bahan
         </h2>
-        <ul className="list-disc space-y-2 pl-5 text-base leading-[1.6] text-tinta">
-          {resep.bahan.map((item, idx) => (
-            <li key={idx}>{item}</li>
-          ))}
-        </ul>
+        <ChecklistBahan
+          key={resep.id}
+          resepId={resep.id}
+          bahan={resep.bahan}
+        />
       </section>
 
       <hr className="border-emas/40" />
@@ -178,6 +188,14 @@ export function DetailResep() {
           </ul>
         </section>
       )}
+
+      <div className="flex justify-start pt-1">
+        <TombolBagikan
+          judul={resep.judul}
+          teks={resep.deskripsi}
+          label="Bagikan resep ini"
+        />
+      </div>
 
       <hr className="border-emas/40" />
 
