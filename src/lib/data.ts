@@ -88,6 +88,47 @@ export function isSiteData(value: unknown): value is SiteData {
   if (typeof value.tentang.alasanEbook !== 'string') return false
   if (typeof value.tentang.caraPesan !== 'string') return false
   if (typeof value.tentang.terimaKasih !== 'string') return false
+  if (!isRecord(value.tentang.isiHampers)) return false
+
+  const isiHampers = value.tentang.isiHampers
+  if (typeof isiHampers.ringkasan !== 'string') return false
+  if (!isRecord(isiHampers.cookies)) return false
+
+  const cookies = isiHampers.cookies
+  if (typeof cookies.judul !== 'string' || cookies.judul.length === 0) {
+    return false
+  }
+  if (!isStringArray(cookies.pilihan)) return false
+  if (typeof cookies.gambar !== 'string' || cookies.gambar.length === 0) {
+    return false
+  }
+  if (
+    cookies.catatanGambar !== undefined &&
+    typeof cookies.catatanGambar !== 'string'
+  ) {
+    return false
+  }
+  if (!isRecord(isiHampers.gulaSemut)) return false
+
+  const gulaSemut = isiHampers.gulaSemut
+  if (typeof gulaSemut.judul !== 'string' || gulaSemut.judul.length === 0) {
+    return false
+  }
+  if (!Array.isArray(gulaSemut.varian) || gulaSemut.varian.length === 0) {
+    return false
+  }
+  if (
+    !gulaSemut.varian.every(
+      (item) =>
+        isRecord(item) &&
+        typeof item.nama === 'string' &&
+        item.nama.length > 0 &&
+        typeof item.gambar === 'string' &&
+        item.gambar.length > 0
+    )
+  ) {
+    return false
+  }
   if (!isRecord(value.kontak)) return false
   if (typeof value.kontak.whatsapp !== 'string') return false
   if (typeof value.kontak.instagram !== 'string') return false

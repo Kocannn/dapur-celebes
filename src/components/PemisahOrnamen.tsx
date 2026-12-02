@@ -4,9 +4,9 @@ export function PemisahOrnamen() {
       aria-hidden="true"
       className="my-2 flex items-center justify-center gap-3"
     >
-      <span className="h-px flex-1 bg-emas/45" />
-      <span className="size-1.5 rotate-45 bg-emas" />
-      <span className="h-px flex-1 bg-emas/45" />
+      <span className="h-px flex-1 bg-border" />
+      <span className="size-1 rounded-full bg-emas/70" />
+      <span className="h-px flex-1 bg-border" />
     </div>
   )
 }

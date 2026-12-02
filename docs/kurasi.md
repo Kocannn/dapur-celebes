@@ -1,16 +1,16 @@
 # Catatan Kurasi Data Resep
 
-Setiap perubahan, perbaikan tipografi, atau catatan placeholder terhadap konten sumber `Resep_Seed.pdf` dicatat di sini.
+Sumber konten resep saat ini adalah `Resep Seed.docx`. Dokumen ini mencatat keputusan kurasi terhadap isi sumber; angka yang tidak tersedia tidak diisi dengan karangan.
 
-| Resep | Field | Sebelum → Sesudah | Alasan |
+| Resep | Field | Perubahan | Alasan |
 |---|---|---|---|
-| `tobaro-dange-sagu` | `bahan`, `langkah`, `tips`, `sumber` | Salin persis dari contoh Bab 6 PRD + lengkapi 2 referensi dari Bab 7.2 | `Resep_Seed.pdf` tidak tersedia di repo; contoh Bab 6 memakai teks sumber asli. Tipografi `1/2` mengikuti aturan Bab 7 |
-| `tobaro-dange-ketan-hitam` | `langkah`, `statusKonten` | Ringkasan Bab 7.2 → 5 langkah sementara; `statusKonten: "perlu-konfirmasi"` | **PLACEHOLDER:** langkah diturunkan dari ringkasan PRD Bab 7.2 karena `Resep_Seed.pdf` belum tersedia di repo — ganti dengan teks PDF lalu ubah status ke `siap` |
-| `sup-ubi-khas-palu` | `bahan`, `langkah`, `statusKonten` | Isi rusak (duplikat Dange Ketan Hitam di PDF) → dikosongkan (`[]`); `statusKonten: "belum-lengkap"` | Ditahan dari publikasi (FR-14 / Bab 15.2) sampai isi asli diterima |
-| `bubur-kaili` | `langkah`, `statusKonten` | Ringkasan Bab 7.2 → 7 langkah sementara; `statusKonten: "perlu-konfirmasi"` | **PLACEHOLDER:** langkah diturunkan dari ringkasan PRD Bab 7.2 karena `Resep_Seed.pdf` belum tersedia di repo — ganti dengan teks PDF lalu ubah status ke `siap` |
-| `bubur-kaili` | `bahan` (cabai rawit) | Tidak tercantum di daftar bahan, disebut pada langkah ke-4 → tetap tidak ditambahkan | Menunggu konfirmasi takaran cabai rawit dari pemilik proyek; tidak mengarang takaran (Bab 7) |
-| `bubur-kaili` | `bahan` (daun kelor) | Tercantum tanpa jumlah → dibiarkan apa adanya | Tidak menambah takaran karangan sesuai aturan Bab 7 |
-| `bolu-paranggi` | `langkah`, `statusKonten` | Ringkasan Bab 7.2 → 10 langkah sementara; `statusKonten: "perlu-konfirmasi"` | **PLACEHOLDER:** langkah dipecah dari ringkasan PRD Bab 7.2 agar sesuai jumlah kanonik (10) karena `Resep_Seed.pdf` belum tersedia di repo — ganti dengan teks PDF lalu ubah status ke `siap` |
-| `sarabba` | `langkah`, `statusKonten` | Ringkasan Bab 7.2 → 10 langkah sementara; `statusKonten: "perlu-konfirmasi"` | **PLACEHOLDER:** langkah dipecah dari ringkasan PRD Bab 7.2 agar sesuai jumlah kanonik (10) karena `Resep_Seed.pdf` belum tersedia di repo — ganti dengan teks PDF lalu ubah status ke `siap` |
-| Semua resep | `waktuMenit`, `porsi` | Tidak ada di sumber → `null` | Tidak mengarang angka; tampil disembunyikan hingga dilengkapi manual (FR-07) |
-| Semua resep | `gambar` | Belum tersedia → `null` | Menampilkan ilustrasi pola pengganti resmi sampai foto asli tersedia (Bab 10.7, 15.4) |
+| `tobaro-dange-sagu` | `deskripsi`, `bahan`, `langkah`, `sumber` | Diselaraskan dengan `Resep Seed.docx`; 4 bahan, 6 langkah; `statusKonten: "siap"` | Sumber asli tersedia; referensi Budaya Indonesia dan dua unggahan Instagram dicantumkan |
+| `tobaro-dange-ketan-hitam` | `deskripsi`, `langkah`, `sumber`, `statusKonten` | Placeholder diganti teks asli; 6 bahan, 5 langkah; `perlu-konfirmasi` → `siap` | Sumber asli tersedia; referensi sama dengan Tobaro Dange Sagu |
+| `sup-ubi-khas-palu` | `deskripsi`, `bahan`, `langkah`, `sumber` | 22 bahan, 7 langkah; bahan mie menjadi `2 bungkus mie telur`; `statusKonten: "siap"` | Diselaraskan dengan docx; referensi Cookpad, Budaya Indonesia, GalaPos, dan TikTok dilengkapi |
+| `bubur-kaili` | `deskripsi`, `bahan`, `langkah`, `sumber`, `statusKonten` | Placeholder diganti teks asli; 11 bahan, 7 langkah; `perlu-konfirmasi` → `siap` | Sumber asli tersedia; empat referensi dicantumkan |
+| `bubur-kaili` | `bahan` (cabai rawit) | Tetap tidak ditambahkan | Docx menyebut cabai rawit pada langkah ke-4 tanpa takaran bahan; tidak mengarang takaran |
+| `bubur-kaili` | `bahan` (daun kelor) | Dibiarkan tanpa jumlah | Docx mencantumkan daun kelor tanpa takaran |
+| `bolu-paranggi` | `deskripsi`, `bahan`, `langkah`, `sumber`, `statusKonten` | Placeholder diganti teks asli; 9 bahan, 10 langkah; air menjadi `1,5–1,75 gelas`; `perlu-konfirmasi` → `siap` | Sumber asli tersedia; referensi hanya berupa nama sumber tanpa URL, jadi `url` dibiarkan kosong |
+| `sarabba` | `deskripsi`, `bahan`, `langkah`, `sumber`, `statusKonten` | Placeholder diganti teks asli; 9 bahan, 10 langkah; `perlu-konfirmasi` → `siap` | Sumber asli tersedia; referensi hanya berupa nama sumber tanpa URL, jadi `url` dibiarkan kosong |
+| Semua resep | `waktuMenit`, `porsi` | Tetap `null` bila tidak ada di sumber | Tidak mengarang angka; tampil disembunyikan hingga dilengkapi manual (FR-07) |
+| Semua resep | `gambar` | Sudah tersedia untuk 6 resep | Foto/ilustrasi resep sudah dipetakan sesuai entri |
