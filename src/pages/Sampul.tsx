@@ -95,7 +95,7 @@ export function Sampul() {
               </p>
             </div>
 
-            <figure className="relative mx-auto w-full max-w-md md:max-w-none">
+            <figure className="relative mx-auto w-full max-w-90 lg:max-w-95">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-3 translate-y-3 rounded-4xl bg-daun/10"
@@ -104,15 +104,11 @@ export function Sampul() {
                 <img
                   src={gambarSampul}
                   alt={`Ilustrasi sampul ${site.judul}`}
-                  width={800}
-                  height={450}
-                  className="aspect-4/3 w-full rounded-[1.55rem] object-cover"
+                  width={768}
+                  height={1024}
+                  className="aspect-3/4 w-full rounded-[1.55rem] object-cover"
                 />
               </div>
-              <figcaption className="mt-4 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                <span>Sampul ebook</span>
-                <span className="truncate">{site.namaProyek}</span>
-              </figcaption>
             </figure>
           </section>
 

@@ -160,7 +160,7 @@ if (recipes !== null) {
 
       if (resep.statusKonten === 'perlu-konfirmasi') {
         warnings.push(
-          `PERINGATAN [${label}]: statusKonten masih "perlu-konfirmasi" (teks langkah sementara — ganti dari Resep_Seed.pdf lalu ubah ke "siap").`
+          `PERINGATAN [${label}]: statusKonten masih "perlu-konfirmasi" (teks langkah sementara — ganti dari Resep Seed.docx lalu ubah ke "siap").`
         )
       }
 

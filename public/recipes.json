@@ -4,7 +4,7 @@
     "judul": "Tobaro Dange Sagu",
     "asal": "Palu",
     "kategori": "Kudapan Panggang",
-    "deskripsi": "Dange berbahan sagu dan kelapa parut, diisi gula merah atau ikan suwir pedas, dipanggang hingga kering kecokelatan.",
+    "deskripsi": "Dange berbahan sagu dan kelapa parut yang diisi gula merah atau ikan suwir pedas, lalu dipanggang hingga kering kecokelatan. Sajikan selagi hangat.",
     "gambar": "/tobaro-dange-sagu.jpg",
     "waktuMenit": null,
     "porsi": null,
@@ -28,15 +28,15 @@
     "sumber": [
       {
         "label": "Budaya Indonesia - Sagu dari Palu: Tabaro Dange",
-        "url": "https://budayaindonesia.org/Sagudari-Palu-Tabaro-Dange"
+        "url": "https://budayaindonesia.org/Sagu-dari-Palu-Tabaro-Dange"
       },
       {
-        "label": "Instagram @nasdem_palu",
-        "url": ""
+        "label": "Instagram @jelajah_palu - Dange isi gulmer atau ikan, Jl. Gawalise Palu",
+        "url": "https://www.instagram.com/reel/DCl0APJvjZQ/"
       },
       {
-        "label": "Instagram @jelajah_palu",
-        "url": ""
+        "label": "Instagram @nasdem_palu - Resep sederhana Tabaro Dange",
+        "url": "https://www.instagram.com/p/DdsbiTNGSJb/"
       }
     ],
     "statusKonten": "siap"
@@ -46,7 +46,7 @@
     "judul": "Tobaro Dange Ketan Hitam",
     "asal": "Palu",
     "kategori": "Kudapan Panggang",
-    "deskripsi": "Varian dange berbahan tepung ketan hitam, kelapa parut, dan gula merah, dipanggang dalam cetakan kue pukis.",
+    "deskripsi": "Varian dange berbahan tepung ketan hitam, kelapa parut, gula merah, dan gula pasir, dipanggang dalam cetakan kue pukis hingga matang. Sajikan di piring saji.",
     "gambar": "/tobaro-dange-ketan-hitam.jpg",
     "waktuMenit": null,
     "porsi": null,
@@ -59,31 +59,35 @@
       "150 ml air matang"
     ],
     "langkah": [
-      "Kukus kelapa parut selama 20–30 menit.",
-      "Campur semua bahan hingga rata.",
-      "Siapkan cetakan kue pukis yang sudah diolesi margarin.",
-      "Tuang adonan ke cetakan, padatkan, lalu panggang hingga matang.",
-      "Sajikan di piring saji."
+      "Kukus kelapa parut kurang lebih 20–30 menit.",
+      "Siapkan baskom kecil, kemudian campurkan tepung ketan hitam bersama dengan kelapa parut yang telah dikukus tadi, gula merah, gula pasir, garam halus, serta air matang. Aduk adonan hingga tercampur rata.",
+      "Siapkan cetakan kue pukis, olesi bagian permukaan cetakan dengan menggunakan margarin.",
+      "Tuangkan adonan ke dalam cetakan secara perlahan sambil adonan dipadatkan, lalu panggang adonan hingga matang.",
+      "Sajikan kue dange di atas piring saji."
     ],
     "tips": [],
     "sumber": [
       {
-        "label": "Instagram Budaya Indonesia",
-        "url": ""
+        "label": "Budaya Indonesia - Sagu dari Palu: Tabaro Dange",
+        "url": "https://budayaindonesia.org/Sagu-dari-Palu-Tabaro-Dange"
       },
       {
-        "label": "Instagram @nasdem_palu",
-        "url": ""
+        "label": "Instagram @jelajah_palu - Dange isi gulmer atau ikan, Jl. Gawalise Palu",
+        "url": "https://www.instagram.com/reel/DCl0APJvjZQ/"
+      },
+      {
+        "label": "Instagram @nasdem_palu - Resep sederhana Tabaro Dange",
+        "url": "https://www.instagram.com/p/DdsbiTNGSJb/"
       }
     ],
-    "statusKonten": "perlu-konfirmasi"
+    "statusKonten": "siap"
   },
   {
     "id": "sup-ubi-khas-palu",
     "judul": "Sup Ubi Khas Palu",
     "asal": "Palu",
     "kategori": "Makanan Berkuah",
-    "deskripsi": "Sup berkuah khas Palu berisi tetelan sapi, singkong goreng, mie, laksa, telur, dan sayuran, disajikan dengan cabe dan kecap.",
+    "deskripsi": "Sup berkuah khas Palu berisi tetelan sapi, singkong goreng, mie, laksa, telur, dan sayuran. Sajikan dengan cabe dan kecap sesuai selera.",
     "gambar": "/sup-ubi.jpg",
     "waktuMenit": null,
     "porsi": "3–4 porsi",
@@ -92,7 +96,7 @@
       "Kuah & isian: 2 batang singkong / ubi kayu ukuran sedang, potong-potong, cuci bersih",
       "Kuah & isian: 2,5 liter air untuk kuah",
       "Kuah & isian: 1 bungkus laksa ukuran sedang",
-      "Kuah & isian: 2 bungkus mie telur (mie kuning)",
+      "Kuah & isian: 2 bungkus mie telur",
       "Kuah & isian: 3 butir telur ayam rebus, masing-masing belah menjadi 2 bagian",
       "Bumbu halus: 10 siung bawang putih",
       "Bumbu halus: 10 siung bawang merah",
@@ -103,7 +107,7 @@
       "Bumbu halus: garam secukupnya",
       "Pelengkap: 10 lembar kol, iris agak kecil (bisa diganti sawi putih)",
       "Pelengkap: 3 genggam penuh tauge",
-      "Pelengkap: 3 buah kentang ukuran sedang, iris tipis-tipis, lalu goreng",
+      "Pelengkap: 3 buah kentang ukuran sedang, iris tipis-tipis, kemudian goreng",
       "Pelengkap: daun seledri secukupnya, dipotong kecil-kecil",
       "Pelengkap: daun bawang secukupnya, dipotong kecil-kecil",
       "Pelengkap: bawang goreng secukupnya",
@@ -113,29 +117,29 @@
     ],
     "langkah": [
       "Rebus tetelan dan tulang sapi hingga mendidih dan mulai matang.",
-      "Buang air rebusan pertama, lalu didihkan kembali 2,5 liter air. Masukkan tetelan dan tulang sapi, lalu biarkan hingga matang.",
-      "Ulek bumbu halus hingga lembut, lalu tumis hingga harum dan matang. Masukkan tumisan bumbu ke dalam rebusan daging, tambahkan bubuk kaldu secukupnya, dan masak 20–30 menit hingga daging matang dan bumbu menyatu.",
-      "Rebus singkong hingga hampir matang. Angkat dan dinginkan, lalu goreng hingga matang. Tiriskan, potong menjadi bagian lebih kecil, dan sisihkan.",
-      "Rebus mie kuning hingga matang dan tiriskan. Rendam laksa hingga lembek lalu tiriskan. Seduh irisan kol dan tauge dengan air panas, diamkan hingga matang, lalu tiriskan. Sisihkan mie, laksa, kol, dan tauge.",
-      "Cek kembali daging dan kuah, masukkan garam, lalu koreksi rasa.",
-      "Atur mie, laksa, kol, tauge, singkong goreng, dan telur rebus di dalam mangkuk. Siram dengan kuah dan tetelan sapi secukupnya. Taburi kentang goreng, kacang goreng, daun bawang, seledri, dan bawang goreng. Tambahkan cabe dan kecap sesuai selera."
+      "Buang air rebusan pertama, dan didihkan air kembali sebanyak 2,5 liter. Tunggu hingga air mendidih, kemudian masukkan tetelan dan tulang sapi. Biarkan hingga matang.",
+      "Ulek hingga halus semua bumbu, kemudian tumis hingga harum dan matang, lalu masukkan ke dalam rebusan daging, tambahkan bubuk kaldu secukupnya, biarkan hingga 20–30 menit hingga daging matang dan bumbu telah menyatu.",
+      "Sambil menunggu rebusan daging, didihkan air dan rebus singkong hingga hampir matang, setelah itu angkat, dinginkan lalu goreng hingga matang. Tiriskan minyaknya, kemudian potong-potong singkong menjadi beberapa bagian yang lebih kecil. Sisihkan.",
+      "Rebus mie kuning hingga matang, tiriskan airnya. Rendam laksa hingga lembek, tiriskan. Seduh dengan air panas irisan kol dan tauge, diamkan beberapa saat hingga matang kemudian tiriskan. Sisihkan mie, laksa, kol, dan tauge.",
+      "Cek kembali daging dan kuah yang sedang dimasak, masukkan garam, koreksi rasa.",
+      "Atur mie, laksa, kol, tauge, singkong goreng, dan telur rebus ke dalam mangkuk, siram dengan kuah dan tetelan sapi secukupnya. Taburi dengan kentang goreng, kacang goreng, potongan daun bawang, seledri, dan bawang goreng. Tambahkan cabe dan kecap sesuai selera."
     ],
     "tips": [],
     "sumber": [
       {
-        "label": "Cookpad — Resep Sop Ubi oleh Lisda Oktavia",
+        "label": "Cookpad - Resep Sop Ubi oleh Lisda Oktavia",
         "url": "https://cookpad.com/id/resep/12507023"
       },
       {
-        "label": "Budaya Indonesia — Sup Ubi khas Mandar",
+        "label": "Budaya Indonesia - Sup Ubi khas Mandar",
         "url": "https://budaya-indonesia.org/SUP-UBI"
       },
       {
-        "label": "GalaPos — Sup Ubi Tumbelaka",
+        "label": "GalaPos - Sup Ubi Tumbelaka, Menu Legendaris Pinggiran Kota Palu",
         "url": "https://www.galapos.id/2026/02/sup-ubi-tumbelaka-menu-legendaris.html"
       },
       {
-        "label": "TikTok @yunitajellita_palu — Waroeng Sup Ubi Tipo",
+        "label": "TikTok @yunitajellita_palu - Waroeng Sup Ubi Tipo",
         "url": "https://www.tiktok.com/@yunitajellita_palu/video/7630344117024869653?_r=1&_t=ZS-96CnAGtPwV3"
       }
     ],
@@ -146,7 +150,7 @@
     "judul": "Bubur Kaili (Galenta)",
     "asal": "Kaili",
     "kategori": "Bubur Tradisional",
-    "deskripsi": "Bubur beras khas Kaili yang dimasak bersama jagung, singkong, santan, dan daun kelor.",
+    "deskripsi": "Bubur beras khas Kaili yang dimasak bersama jagung, singkong, santan, dan daun kelor. Sajikan hangat setelah rasa dan kekentalannya diperiksa.",
     "gambar": "/bubur-kaili.jpg",
     "waktuMenit": null,
     "porsi": null,
@@ -154,34 +158,51 @@
       "150 gram beras putih",
       "2 buah jagung manis ukuran sedang",
       "200 gram singkong",
+      "Daun kelor",
       "600 ml santan segar",
+      "1,5 liter air",
       "6 siung bawang merah",
       "3 siung bawang putih",
-      "Daun kelor",
-      "1,5 liter air",
       "2 cm jahe",
       "1 sdt garam",
       "Penyedap rasa secukupnya (opsional)"
     ],
     "langkah": [
-      "Masak beras dengan air hingga pecah dan menjadi bubur.",
-      "Tambahkan jagung serut yang sudah diblender kasar.",
-      "Tambahkan singkong yang sudah dipotong kecil, masak hingga empuk.",
-      "Masukkan bumbu halus (bawang merah, bawang putih, cabai rawit, jahe).",
-      "Tuang santan perlahan dengan api kecil.",
-      "Masukkan daun kelor, masak 2–3 menit hingga layu.",
-      "Periksa rasa dan kekentalan, lalu sajikan hangat."
+      "Cuci beras hingga bersih. Masukkan ke dalam panci bersama 1,5 liter air. Masak dengan api sedang hingga beras pecah dan teksturnya mulai menjadi bubur. Aduk sesekali.",
+      "Serut jagung, kemudian blender sebentar hingga teksturnya agak kasar. Jangan terlalu halus agar tekstur jagung tetap terasa. Masukkan ke dalam bubur.",
+      "Kupas dan cuci singkong. Potong kecil-kecil agar cepat matang. Masukkan ke dalam panci dan masak hingga singkong empuk.",
+      "Haluskan bawang merah, bawang putih, cabai rawit, dan jahe menggunakan cobek atau blender. Masukkan bumbu ke dalam bubur dan aduk hingga merata.",
+      "Tuangkan santan sedikit demi sedikit. Aduk perlahan menggunakan api kecil agar santan tidak pecah. Tambahkan garam dan penyedap jika diperlukan.",
+      "Petik daun kelor dari tangkainya, cuci bersih, kemudian masukkan ke dalam bubur. Masak sekitar 2–3 menit hingga daun layu.",
+      "Periksa kembali rasa dan kekentalan bubur. Jika terlalu kental, tambahkan sedikit air panas. Aduk hingga semua bahan tercampur rata. Angkat dan sajikan hangat."
     ],
     "tips": [],
-    "sumber": [],
-    "statusKonten": "perlu-konfirmasi"
+    "sumber": [
+      {
+        "label": "Facebook - Desi P. Mokodompis",
+        "url": "https://www.facebook.com/desi.p.mokodompis/videos/banyak-namanya-ternyata-ini-bubur-kaili-tiap-daerah-beda-namanya-ini-saya-kasi-r/4466979643445828/"
+      },
+      {
+        "label": "Cookpad - Karoda",
+        "url": "https://cookpad.com/id/cari/karoda"
+      },
+      {
+        "label": "YouTube Shorts",
+        "url": "https://www.youtube.com/shorts/-rSL9gPF-EQ"
+      },
+      {
+        "label": "TikTok @samonmon_",
+        "url": "https://www.tiktok.com/@samonmon_/video/7701557206910569734"
+      }
+    ],
+    "statusKonten": "siap"
   },
   {
     "id": "bolu-paranggi",
     "judul": "Bolu Paranggi Khas Mandar",
     "asal": "Mandar",
     "kategori": "Kue Tradisional",
-    "deskripsi": "Bolu tradisional Mandar berbahan tepung terigu dan gula merah, dipanggang dalam cetakan bolu paranggi hingga mengembang.",
+    "deskripsi": "Bolu khas Mandar berbahan tepung terigu dan gula merah, dipanggang dalam cetakan bolu paranggi hingga mengembang dan kecokelatan. Sajikan selagi hangat.",
     "gambar": "/bolu-paranggi.jpg",
     "waktuMenit": null,
     "porsi": null,
@@ -193,40 +214,40 @@
       "1/2 sdt baking soda",
       "1/2 sdm TBM (pengemulsi)",
       "1 sdm gula pasir",
-      "1,5–1,75 gelas air",
+      "1,5–1,75 gelas air (sesuaikan kekentalan adonan)",
       "Minyak kelapa atau margarin secukupnya untuk mengoles cetakan"
     ],
     "langkah": [
-      "Sisir gula merah.",
-      "Rebus gula merah dengan air hingga larut.",
-      "Saring larutan gula merah, lalu dinginkan.",
-      "Kocok telur, gula pasir, TBM, baking powder, dan baking soda.",
-      "Masukkan larutan gula merah secara bertahap sambil diaduk.",
-      "Masukkan tepung terigu secara bertahap, aduk hingga rata.",
-      "Panaskan cetakan bolu paranggi.",
-      "Olesi cetakan dengan minyak kelapa atau margarin.",
-      "Tuang adonan ke cetakan, panggang hingga mengembang dan kecokelatan.",
-      "Sajikan selagi hangat."
+      "Sisir gula merah hingga halus agar mudah larut.",
+      "Rebus gula merah bersama air hingga larut, kemudian saring dan dinginkan.",
+      "Masukkan telur, gula pasir, TBM, baking powder, dan baking soda ke dalam wadah. Kocok hingga tercampur rata.",
+      "Masukkan larutan gula merah sedikit demi sedikit sambil diaduk.",
+      "Tambahkan tepung terigu secara bertahap, kemudian aduk hingga adonan tercampur rata dan tidak menggumpal.",
+      "Panaskan cetakan bolu paranggi dan olesi dengan minyak kelapa atau margarin.",
+      "Tuangkan adonan ke dalam cetakan secukupnya.",
+      "Tutup cetakan menggunakan penutup yang telah dipanaskan.",
+      "Panggang hingga bolu mengembang, matang, dan berwarna kecokelatan.",
+      "Angkat dan sajikan selagi hangat."
     ],
     "tips": [],
     "sumber": [
       {
-        "label": "IDN Times — Resep Bolu Paranggi",
+        "label": "IDN Times - Resep Bolu Paranggi",
         "url": ""
       },
       {
-        "label": "Google — Resep Bolu Paranggi Khas Mandar",
+        "label": "Google - Resep Bolu Paranggi Khas Mandar",
         "url": ""
       }
     ],
-    "statusKonten": "perlu-konfirmasi"
+    "statusKonten": "siap"
   },
   {
     "id": "sarabba",
     "judul": "Sarabba",
     "asal": "Makassar",
     "kategori": "Minuman Hangat",
-    "deskripsi": "Minuman hangat berbahan jahe bakar, gula aren, dan santan dengan aroma serai dan kayu manis.",
+    "deskripsi": "Minuman hangat berbahan jahe bakar, gula aren, santan, serai, dan kayu manis. Sajikan hangat dengan tambahan kuning telur ayam kampung atau susu kental manis bila diinginkan.",
     "gambar": "/sarabba.jpg",
     "waktuMenit": null,
     "porsi": null,
@@ -242,28 +263,32 @@
       "Susu kental manis secukupnya (opsional)"
     ],
     "langkah": [
-      "Cuci jahe hingga bersih, lalu bakar hingga aromanya keluar.",
-      "Kupas jahe dan memarkan.",
-      "Rebus air bersama jahe, serai, dan kayu manis sekitar 10 menit.",
-      "Tambahkan gula aren dan merica, aduk hingga larut.",
-      "Tuang santan perlahan sambil terus diaduk.",
-      "Masak kembali sekitar 10 menit.",
-      "Saring minuman.",
-      "Tuang ke gelas saji selagi hangat.",
-      "Opsional: tambahkan kuning telur ayam kampung, aduk cepat.",
-      "Opsional: tambahkan susu kental manis secukupnya."
+      "Cuci jahe hingga bersih, kemudian bakar sampai aromanya keluar.",
+      "Kupas jahe dan memarkan agar sari jahe mudah keluar.",
+      "Didihkan air dalam panci.",
+      "Masukkan jahe, serai, dan kayu manis. Rebus selama kurang lebih 10 menit hingga aroma rempah keluar.",
+      "Tambahkan gula aren dan merica bubuk. Aduk hingga gula larut sempurna.",
+      "Tuangkan santan secara perlahan sambil terus diaduk agar santan tidak pecah.",
+      "Masak kembali selama kurang lebih 10 menit menggunakan api sedang.",
+      "Matikan api dan saring sarabba untuk memisahkan ampas rempah.",
+      "Tuangkan ke dalam gelas dan sajikan selagi hangat.",
+      "Tambahkan kuning telur ayam kampung atau susu kental manis apabila diinginkan."
     ],
     "tips": [],
     "sumber": [
       {
-        "label": "Cookpad — Kumpulan Resep Sarabba",
+        "label": "Cookpad - Kumpulan Resep Sarabba",
         "url": ""
       },
       {
-        "label": "ResepKoki — Sarabba",
+        "label": "Google - Resep Sarabba Khas Makassar",
+        "url": ""
+      },
+      {
+        "label": "ResepKoki - Sarabba",
         "url": ""
       }
     ],
-    "statusKonten": "perlu-konfirmasi"
+    "statusKonten": "siap"
   }
 ]
