@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <rect width="640" height="360" fill="#F4E8D4"/>
+  <g opacity="0.28" stroke="#7A3E1D" stroke-width="2">
+    <path d="M-40 60 Q 40 20 120 60 T 280 60 T 440 60 T 600 60 T 760 60"/>
+    <path d="M-40 120 Q 40 80 120 120 T 280 120 T 440 120 T 600 120 T 760 120"/>
+    <path d="M-40 180 Q 40 140 120 180 T 280 180 T 440 180 T 600 180 T 760 180"/>
+    <path d="M-40 240 Q 40 200 120 240 T 280 240 T 440 240 T 600 240 T 760 240"/>
+    <path d="M-40 300 Q 40 260 120 300 T 280 300 T 440 300 T 600 300 T 760 300"/>
+  </g>
+  <g opacity="0.45" stroke="#D9A441" stroke-width="1.5">
+    <path d="M0 90 Q 80 130 160 90 T 320 90 T 480 90 T 640 90"/>
+    <path d="M0 210 Q 80 250 160 210 T 320 210 T 480 210 T 640 210"/>
+    <path d="M0 330 Q 80 370 160 330 T 320 330 T 480 330 T 640 330"/>
+  </g>
+  <circle cx="320" cy="180" r="64" fill="#FFF8EC" stroke="#D9A441" stroke-width="2"/>
+  <circle cx="320" cy="180" r="52" stroke="#7A3E1D" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M292 186 C292 168 348 168 348 186 Z" fill="#C65D2E" opacity="0.85"/>
+  <path d="M286 190 H354" stroke="#7A3E1D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M308 164 Q312 154 308 148 M320 162 Q324 152 320 144 M332 164 Q336 154 332 148" stroke="#4A6741" stroke-width="2" stroke-linecap="round"/>
+</svg>
