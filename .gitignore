@@ -25,3 +25,4 @@ dist-ssr
 
 .env
 prd-ebook-resep.md
+*.md.bak

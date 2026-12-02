@@ -1,0 +1,238 @@
+[
+  {
+    "id": "tobaro-dange-sagu",
+    "judul": "Tobaro Dange Sagu",
+    "asal": "Palu",
+    "kategori": "Kudapan Panggang",
+    "deskripsi": "Dange berbahan sagu dan kelapa parut, diisi gula merah atau ikan suwir pedas, dipanggang hingga kering kecokelatan.",
+    "gambar": null,
+    "waktuMenit": null,
+    "porsi": null,
+    "bahan": [
+      "250 gram sagu basah / tepung sagu",
+      "125 gram kelapa parut setengah tua",
+      "1/2 sdt garam",
+      "Isian: gula merah disisir halus, atau ikan suwir pedas / rono"
+    ],
+    "langkah": [
+      "Campur sagu, kelapa parut, dan garam sampai rata. Tidak perlu air banyak, sagu basah sudah lembap.",
+      "Panaskan wajan tanah liat atau teflon dengan api kecil. Kalau pakai teflon, jangan pakai minyak.",
+      "Taburkan adonan tipis dan rata, tekan sedikit.",
+      "Taruh isian gula merah atau ikan di tengah, lalu lipat jadi setengah lingkaran.",
+      "Panggang bolak-balik sampai luarnya kering kecokelatan dan dalamnya matang.",
+      "Sajikan selagi hangat."
+    ],
+    "tips": [
+      "Kalau memakai teflon, jangan pakai minyak."
+    ],
+    "sumber": [
+      {
+        "label": "Budaya Indonesia - Sagu dari Palu: Tabaro Dange",
+        "url": "https://budayaindonesia.org/Sagudari-Palu-Tabaro-Dange"
+      },
+      {
+        "label": "Instagram @nasdem_palu",
+        "url": ""
+      },
+      {
+        "label": "Instagram @jelajah_palu",
+        "url": ""
+      }
+    ],
+    "statusKonten": "siap"
+  },
+  {
+    "id": "tobaro-dange-ketan-hitam",
+    "judul": "Tobaro Dange Ketan Hitam",
+    "asal": "Palu",
+    "kategori": "Kudapan Panggang",
+    "deskripsi": "Varian dange berbahan tepung ketan hitam, kelapa parut, dan gula merah, dipanggang dalam cetakan kue pukis.",
+    "gambar": null,
+    "waktuMenit": null,
+    "porsi": null,
+    "bahan": [
+      "250 gram tepung ketan hitam",
+      "125 gram kelapa parut setengah tua",
+      "75 gram gula merah atau gula aren, sisir halus",
+      "25 gram gula pasir",
+      "1/2 sdt garam halus",
+      "150 ml air matang"
+    ],
+    "langkah": [
+      "Kukus kelapa parut selama 20–30 menit.",
+      "Campur semua bahan hingga rata.",
+      "Siapkan cetakan kue pukis yang sudah diolesi margarin.",
+      "Tuang adonan ke cetakan, padatkan, lalu panggang hingga matang.",
+      "Sajikan di piring saji."
+    ],
+    "tips": [],
+    "sumber": [
+      {
+        "label": "Instagram Budaya Indonesia",
+        "url": ""
+      },
+      {
+        "label": "Instagram @nasdem_palu",
+        "url": ""
+      }
+    ],
+    "statusKonten": "perlu-konfirmasi"
+  },
+  {
+    "id": "sup-ubi-khas-palu",
+    "judul": "Sup Ubi Khas Palu",
+    "asal": "Palu",
+    "kategori": "Makanan Berkuah",
+    "deskripsi": "Isi resep sedang diperbaiki.",
+    "gambar": null,
+    "waktuMenit": null,
+    "porsi": null,
+    "bahan": [],
+    "langkah": [],
+    "tips": [],
+    "sumber": [
+      {
+        "label": "Cookpad – Lisda Oktavia",
+        "url": ""
+      },
+      {
+        "label": "Budaya Indonesia",
+        "url": ""
+      },
+      {
+        "label": "GalaPos",
+        "url": ""
+      },
+      {
+        "label": "TikTok Waroeng Sup Ubi Tipo",
+        "url": ""
+      }
+    ],
+    "statusKonten": "belum-lengkap"
+  },
+  {
+    "id": "bubur-kaili",
+    "judul": "Bubur Kaili (Galenta)",
+    "asal": "Kaili",
+    "kategori": "Bubur Tradisional",
+    "deskripsi": "Bubur beras khas Kaili yang dimasak bersama jagung, singkong, santan, dan daun kelor.",
+    "gambar": null,
+    "waktuMenit": null,
+    "porsi": null,
+    "bahan": [
+      "150 gram beras putih",
+      "2 buah jagung manis ukuran sedang",
+      "200 gram singkong",
+      "600 ml santan segar",
+      "6 siung bawang merah",
+      "3 siung bawang putih",
+      "Daun kelor",
+      "1,5 liter air",
+      "2 cm jahe",
+      "1 sdt garam",
+      "Penyedap rasa secukupnya (opsional)"
+    ],
+    "langkah": [
+      "Masak beras dengan air hingga pecah dan menjadi bubur.",
+      "Tambahkan jagung serut yang sudah diblender kasar.",
+      "Tambahkan singkong yang sudah dipotong kecil, masak hingga empuk.",
+      "Masukkan bumbu halus (bawang merah, bawang putih, cabai rawit, jahe).",
+      "Tuang santan perlahan dengan api kecil.",
+      "Masukkan daun kelor, masak 2–3 menit hingga layu.",
+      "Periksa rasa dan kekentalan, lalu sajikan hangat."
+    ],
+    "tips": [],
+    "sumber": [],
+    "statusKonten": "perlu-konfirmasi"
+  },
+  {
+    "id": "bolu-paranggi",
+    "judul": "Bolu Paranggi Khas Mandar",
+    "asal": "Mandar",
+    "kategori": "Kue Tradisional",
+    "deskripsi": "Bolu tradisional Mandar berbahan tepung terigu dan gula merah, dipanggang dalam cetakan bolu paranggi hingga mengembang.",
+    "gambar": null,
+    "waktuMenit": null,
+    "porsi": null,
+    "bahan": [
+      "500 gram tepung terigu",
+      "500 gram gula merah atau gula aren",
+      "1 butir telur",
+      "1/2 sdt baking powder",
+      "1/2 sdt baking soda",
+      "1/2 sdm TBM (pengemulsi)",
+      "1 sdm gula pasir",
+      "1,5–1,75 gelas air",
+      "Minyak kelapa atau margarin secukupnya untuk mengoles cetakan"
+    ],
+    "langkah": [
+      "Sisir gula merah.",
+      "Rebus gula merah dengan air hingga larut.",
+      "Saring larutan gula merah, lalu dinginkan.",
+      "Kocok telur, gula pasir, TBM, baking powder, dan baking soda.",
+      "Masukkan larutan gula merah secara bertahap sambil diaduk.",
+      "Masukkan tepung terigu secara bertahap, aduk hingga rata.",
+      "Panaskan cetakan bolu paranggi.",
+      "Olesi cetakan dengan minyak kelapa atau margarin.",
+      "Tuang adonan ke cetakan, panggang hingga mengembang dan kecokelatan.",
+      "Sajikan selagi hangat."
+    ],
+    "tips": [],
+    "sumber": [
+      {
+        "label": "IDN Times — Resep Bolu Paranggi",
+        "url": ""
+      },
+      {
+        "label": "Google — Resep Bolu Paranggi Khas Mandar",
+        "url": ""
+      }
+    ],
+    "statusKonten": "perlu-konfirmasi"
+  },
+  {
+    "id": "sarabba",
+    "judul": "Sarabba",
+    "asal": "Makassar",
+    "kategori": "Minuman Hangat",
+    "deskripsi": "Minuman hangat berbahan jahe bakar, gula aren, dan santan dengan aroma serai dan kayu manis.",
+    "gambar": null,
+    "waktuMenit": null,
+    "porsi": null,
+    "bahan": [
+      "1,6 liter air",
+      "200 gram jahe, dibakar dan dimemarkan",
+      "250 gram gula aren atau gula merah, disisir",
+      "200 ml santan instan",
+      "1 batang serai, dimemarkan",
+      "1 ruas kayu manis",
+      "1 sdm merica bubuk",
+      "1 butir kuning telur ayam kampung (opsional)",
+      "Susu kental manis secukupnya (opsional)"
+    ],
+    "langkah": [
+      "Cuci jahe hingga bersih, lalu bakar hingga aromanya keluar.",
+      "Kupas jahe dan memarkan.",
+      "Rebus air bersama jahe, serai, dan kayu manis sekitar 10 menit.",
+      "Tambahkan gula aren dan merica, aduk hingga larut.",
+      "Tuang santan perlahan sambil terus diaduk.",
+      "Masak kembali sekitar 10 menit.",
+      "Saring minuman.",
+      "Tuang ke gelas saji selagi hangat.",
+      "Opsional: tambahkan kuning telur ayam kampung, aduk cepat.",
+      "Opsional: tambahkan susu kental manis secukupnya."
+    ],
+    "tips": [],
+    "sumber": [
+      {
+        "label": "Cookpad — Kumpulan Resep Sarabba",
+        "url": ""
+      },
+      {
+        "label": "ResepKoki — Sarabba",
+        "url": ""
+      }
+    ],
+    "statusKonten": "perlu-konfirmasi"
+  }
+]
