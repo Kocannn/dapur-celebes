@@ -1,17 +1,39 @@
 {
   "judul": "Ebook Resep Kuliner Sulawesi",
-  "subjudul": "Resep tradisional Palu, Kaili, Mandar & Makassar — pendamping hampers bagea dan gula semut",
+  "subjudul": "Resep tradisional Palu, Kaili, Mandar & Makassar — pendamping hampers cookies dan gula semut",
   "namaProyek": "Hampers Bagea & Gula Semut",
-  "deskripsiSitus": "Buku resep digital kuliner tradisional Sulawesi yang hadir sebagai pendamping hampers kue bagea dan gula semut.",
+  "deskripsiSitus": "Buku resep digital kuliner tradisional Sulawesi yang hadir sebagai pendamping hampers cookies dan gula semut.",
   "gambarSampul": null,
   "tentang": {
     "cerita": [
-      "Proyek sosial ini menghadirkan hampers berisi dua produk lokal pilihan: kue bagea dan gula semut. Setiap paket disiapkan untuk membawa cerita pangan lokal ke meja makan penerima.",
+      "Proyek sosial ini menghadirkan hampers berisi pilihan cookies lokal dan dua varian gula semut. Setiap paket disiapkan untuk membawa cerita pangan lokal ke meja makan penerima.",
       "Lewat ebook resep ini, pengalaman membuka hampers tidak berhenti setelah produk fisik habis. Anda dapat mengenal dan mencoba sendiri ragam hidangan tradisional Sulawesi di dapur rumah."
     ],
-    "bagea": "Kue kering khas Sulawesi berbahan sagu dengan tekstur renyah yang akrab sebagai teman minum hangat.",
-    "gulaSemut": "Gula aren berbentuk kristal halus yang praktis digunakan sebagai pemanis alami di dapur.",
-    "alasanEbook": "Ebook ini dibuat sebagai pendamping hampers bagea dan gula semut agar cerita kekayaan kuliner Sulawesi — khususnya dari Palu, Kaili, Mandar, dan Makassar — dapat dibaca ulang dan dibagikan dengan mudah.",
+    "bagea": "Pilihan cookies dalam paket: Baruasa atau Bagea Kacang. Keduanya kue kering khas Sulawesi berbahan sagu dengan tekstur renyah yang akrab sebagai teman minum hangat.",
+    "gulaSemut": "Gula aren berbentuk kristal halus dengan dua varian: Original dan Jahe. Praktis digunakan sebagai pemanis alami di dapur.",
+    "alasanEbook": "Ebook ini dibuat sebagai pendamping hampers cookies dan gula semut agar cerita kekayaan kuliner Sulawesi — khususnya dari Palu, Kaili, Mandar, dan Makassar — dapat dibaca ulang dan dibagikan dengan mudah.",
+    "isiHampers": {
+      "ringkasan": "Satu paket berisi satu pilihan cookies dan dua varian gula semut.",
+      "cookies": {
+        "judul": "1 Pilihan Cookies",
+        "pilihan": ["Baruasa", "Bagea Kacang"],
+        "gambar": "/gula-semut-ori.PNG",
+        "catatanGambar": "Foto sementara"
+      },
+      "gulaSemut": {
+        "judul": "2 Varian Gula Semut",
+        "varian": [
+          {
+            "nama": "Original",
+            "gambar": "/gula-semut-ori.PNG"
+          },
+          {
+            "nama": "Jahe",
+            "gambar": "/gula-semut-jahe.PNG"
+          }
+        ]
+      }
+    },
     "caraPesan": "Hubungi pengelola proyek melalui kanal penjualan tempat Anda membeli hampers ini.",
     "terimaKasih": "Terima kasih sudah menerima hampers ini. Selamat mencoba resepnya."
   },

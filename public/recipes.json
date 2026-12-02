@@ -5,7 +5,7 @@
     "asal": "Palu",
     "kategori": "Kudapan Panggang",
     "deskripsi": "Dange berbahan sagu dan kelapa parut, diisi gula merah atau ikan suwir pedas, dipanggang hingga kering kecokelatan.",
-    "gambar": null,
+    "gambar": "/tobaro-dange-sagu.jpg",
     "waktuMenit": null,
     "porsi": null,
     "bahan": [
@@ -47,7 +47,7 @@
     "asal": "Palu",
     "kategori": "Kudapan Panggang",
     "deskripsi": "Varian dange berbahan tepung ketan hitam, kelapa parut, dan gula merah, dipanggang dalam cetakan kue pukis.",
-    "gambar": null,
+    "gambar": "/tobaro-dange-ketan-hitam.jpg",
     "waktuMenit": null,
     "porsi": null,
     "bahan": [
@@ -83,32 +83,63 @@
     "judul": "Sup Ubi Khas Palu",
     "asal": "Palu",
     "kategori": "Makanan Berkuah",
-    "deskripsi": "Isi resep sedang diperbaiki.",
-    "gambar": null,
+    "deskripsi": "Sup berkuah khas Palu berisi tetelan sapi, singkong goreng, mie, laksa, telur, dan sayuran, disajikan dengan cabe dan kecap.",
+    "gambar": "/sup-ubi.jpg",
     "waktuMenit": null,
-    "porsi": null,
-    "bahan": [],
-    "langkah": [],
+    "porsi": "3–4 porsi",
+    "bahan": [
+      "Kuah & isian: 1/2 kg tetelan sapi, potong kecil, campur sedikit tulang",
+      "Kuah & isian: 2 batang singkong / ubi kayu ukuran sedang, potong-potong, cuci bersih",
+      "Kuah & isian: 2,5 liter air untuk kuah",
+      "Kuah & isian: 1 bungkus laksa ukuran sedang",
+      "Kuah & isian: 2 bungkus mie telur (mie kuning)",
+      "Kuah & isian: 3 butir telur ayam rebus, masing-masing belah menjadi 2 bagian",
+      "Bumbu halus: 10 siung bawang putih",
+      "Bumbu halus: 10 siung bawang merah",
+      "Bumbu halus: ketumbar bubuk secukupnya",
+      "Bumbu halus: jintan sangrai secukupnya",
+      "Bumbu halus: lada bubuk secukupnya",
+      "Bumbu halus: bubuk kaldu jamur secukupnya",
+      "Bumbu halus: garam secukupnya",
+      "Pelengkap: 10 lembar kol, iris agak kecil (bisa diganti sawi putih)",
+      "Pelengkap: 3 genggam penuh tauge",
+      "Pelengkap: 3 buah kentang ukuran sedang, iris tipis-tipis, lalu goreng",
+      "Pelengkap: daun seledri secukupnya, dipotong kecil-kecil",
+      "Pelengkap: daun bawang secukupnya, dipotong kecil-kecil",
+      "Pelengkap: bawang goreng secukupnya",
+      "Pelengkap: kecap manis secukupnya",
+      "Pelengkap: 20 biji cabe rawit, ulek dengan garam",
+      "Pelengkap: kacang goreng secukupnya"
+    ],
+    "langkah": [
+      "Rebus tetelan dan tulang sapi hingga mendidih dan mulai matang.",
+      "Buang air rebusan pertama, lalu didihkan kembali 2,5 liter air. Masukkan tetelan dan tulang sapi, lalu biarkan hingga matang.",
+      "Ulek bumbu halus hingga lembut, lalu tumis hingga harum dan matang. Masukkan tumisan bumbu ke dalam rebusan daging, tambahkan bubuk kaldu secukupnya, dan masak 20–30 menit hingga daging matang dan bumbu menyatu.",
+      "Rebus singkong hingga hampir matang. Angkat dan dinginkan, lalu goreng hingga matang. Tiriskan, potong menjadi bagian lebih kecil, dan sisihkan.",
+      "Rebus mie kuning hingga matang dan tiriskan. Rendam laksa hingga lembek lalu tiriskan. Seduh irisan kol dan tauge dengan air panas, diamkan hingga matang, lalu tiriskan. Sisihkan mie, laksa, kol, dan tauge.",
+      "Cek kembali daging dan kuah, masukkan garam, lalu koreksi rasa.",
+      "Atur mie, laksa, kol, tauge, singkong goreng, dan telur rebus di dalam mangkuk. Siram dengan kuah dan tetelan sapi secukupnya. Taburi kentang goreng, kacang goreng, daun bawang, seledri, dan bawang goreng. Tambahkan cabe dan kecap sesuai selera."
+    ],
     "tips": [],
     "sumber": [
       {
-        "label": "Cookpad – Lisda Oktavia",
-        "url": ""
+        "label": "Cookpad — Resep Sop Ubi oleh Lisda Oktavia",
+        "url": "https://cookpad.com/id/resep/12507023"
       },
       {
-        "label": "Budaya Indonesia",
-        "url": ""
+        "label": "Budaya Indonesia — Sup Ubi khas Mandar",
+        "url": "https://budaya-indonesia.org/SUP-UBI"
       },
       {
-        "label": "GalaPos",
-        "url": ""
+        "label": "GalaPos — Sup Ubi Tumbelaka",
+        "url": "https://www.galapos.id/2026/02/sup-ubi-tumbelaka-menu-legendaris.html"
       },
       {
-        "label": "TikTok Waroeng Sup Ubi Tipo",
-        "url": ""
+        "label": "TikTok @yunitajellita_palu — Waroeng Sup Ubi Tipo",
+        "url": "https://www.tiktok.com/@yunitajellita_palu/video/7630344117024869653?_r=1&_t=ZS-96CnAGtPwV3"
       }
     ],
-    "statusKonten": "belum-lengkap"
+    "statusKonten": "siap"
   },
   {
     "id": "bubur-kaili",
@@ -116,7 +147,7 @@
     "asal": "Kaili",
     "kategori": "Bubur Tradisional",
     "deskripsi": "Bubur beras khas Kaili yang dimasak bersama jagung, singkong, santan, dan daun kelor.",
-    "gambar": null,
+    "gambar": "/bubur-kaili.jpg",
     "waktuMenit": null,
     "porsi": null,
     "bahan": [
@@ -151,7 +182,7 @@
     "asal": "Mandar",
     "kategori": "Kue Tradisional",
     "deskripsi": "Bolu tradisional Mandar berbahan tepung terigu dan gula merah, dipanggang dalam cetakan bolu paranggi hingga mengembang.",
-    "gambar": null,
+    "gambar": "/bolu-paranggi.jpg",
     "waktuMenit": null,
     "porsi": null,
     "bahan": [
@@ -196,7 +227,7 @@
     "asal": "Makassar",
     "kategori": "Minuman Hangat",
     "deskripsi": "Minuman hangat berbahan jahe bakar, gula aren, dan santan dengan aroma serai dan kayu manis.",
-    "gambar": null,
+    "gambar": "/sarabba.jpg",
     "waktuMenit": null,
     "porsi": null,
     "bahan": [
