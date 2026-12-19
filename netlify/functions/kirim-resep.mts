@@ -188,8 +188,23 @@ async function verifikasiTurnstile(
   )
 
   if (!res.ok) return false
-  const hasil = (await res.json()) as { success?: boolean; action?: string }
-  return hasil.success === true && hasil.action === 'kirim-resep'
+  const hasil = (await res.json()) as {
+    success?: boolean
+    action?: string
+    'error-codes'?: string[]
+  }
+  const lolos = hasil.success === true && hasil.action === 'kirim-resep'
+  if (!lolos) {
+    console.warn(
+      '[kirim-resep] Turnstile ditolak:',
+      JSON.stringify({
+        success: hasil.success,
+        action: hasil.action,
+        errorCodes: hasil['error-codes'] ?? [],
+      })
+    )
+  }
+  return lolos
 }
 
 function kunciIp(salt: string, ip: string): string {
@@ -202,12 +217,41 @@ function kunciGlobalHariIni(sekarang: number): string {
   return `global/${tanggal}`
 }
 
+interface PenyimpanRateLimit {
+  get(key: string, options: { type: 'json' }): Promise<unknown>
+  setJSON(key: string, value: unknown): Promise<unknown>
+}
+
+const memoriRateLimitLokal = new Map<string, unknown>()
+
+function apakahModeDevLokal(): boolean {
+  return (
+    process.env.KONTRIBUSI_MODE_DEV_LOKAL === '1' &&
+    !process.env.NETLIFY &&
+    !process.env.AWS_LAMBDA_FUNCTION_NAME
+  )
+}
+
+function ambilStoreRateLimit(): PenyimpanRateLimit {
+  if (apakahModeDevLokal()) {
+    return {
+      async get(key: string) {
+        return memoriRateLimitLokal.get(key) ?? null
+      },
+      async setJSON(key: string, value: unknown) {
+        memoriRateLimitLokal.set(key, value)
+      },
+    }
+  }
+  return getStore({ name: 'batas-kontribusi', consistency: 'strong' })
+}
+
 async function cekRateLimit(
   salt: string,
   ip: string,
   sekarang: number
 ): Promise<{ diizinkan: boolean; keyIp: string; keyGlobal: string; riwayatIp: number[]; hitungGlobal: number }> {
-  const store = getStore({ name: 'batas-kontribusi', consistency: 'strong' })
+  const store = ambilStoreRateLimit()
   const keyIp = kunciIp(salt, ip)
   const keyGlobal = kunciGlobalHariIni(sekarang)
 
@@ -242,7 +286,7 @@ async function catatRateLimit(
   hitungGlobal: number,
   sekarang: number
 ): Promise<void> {
-  const store = getStore({ name: 'batas-kontribusi', consistency: 'strong' })
+  const store = ambilStoreRateLimit()
   await Promise.all([
     store.setJSON(keyIp, [...riwayatIp, sekarang]),
     store.setJSON(keyGlobal, hitungGlobal + 1),
@@ -263,7 +307,6 @@ export default async function handler(
     !githubToken ||
     !githubRepo ||
     !REGEX_REPO.test(githubRepo) ||
-    !turnstileSecret ||
     !salt
   ) {
     return responJson(503, {
@@ -363,34 +406,38 @@ export default async function handler(
     })
   }
 
-  const tokenTurnstile =
-    typeof record.tokenTurnstile === 'string' ? record.tokenTurnstile.trim() : ''
-  if (!tokenTurnstile) {
-    return responJson(403, {
-      ok: false,
-      pesan: 'Verifikasi keamanan belum selesai. Silakan coba lagi.',
-    })
-  }
-
   const ip = context.ip || 'tidak-diketahui'
-  try {
-    const lolosCaptcha = await verifikasiTurnstile(
-      turnstileSecret,
-      tokenTurnstile,
-      ip
-    )
-    if (!lolosCaptcha) {
+  if (turnstileSecret) {
+    const tokenTurnstile =
+      typeof record.tokenTurnstile === 'string'
+        ? record.tokenTurnstile.trim()
+        : ''
+    if (!tokenTurnstile) {
       return responJson(403, {
         ok: false,
-        pesan: 'Verifikasi keamanan gagal atau kedaluwarsa. Silakan ulangi.',
+        pesan: 'Verifikasi keamanan belum selesai. Silakan coba lagi.',
       })
     }
-  } catch (err) {
-    console.error('[kirim-resep] Gagal menghubungi Turnstile:', err)
-    return responJson(503, {
-      ok: false,
-      pesan: 'Gagal memverifikasi keamanan. Silakan coba beberapa saat lagi.',
-    })
+
+    try {
+      const lolosCaptcha = await verifikasiTurnstile(
+        turnstileSecret,
+        tokenTurnstile,
+        ip
+      )
+      if (!lolosCaptcha) {
+        return responJson(403, {
+          ok: false,
+          pesan: 'Verifikasi keamanan gagal atau kedaluwarsa. Silakan ulangi.',
+        })
+      }
+    } catch (err) {
+      console.error('[kirim-resep] Gagal menghubungi Turnstile:', err)
+      return responJson(503, {
+        ok: false,
+        pesan: 'Gagal memverifikasi keamanan. Silakan coba beberapa saat lagi.',
+      })
+    }
   }
 
   const sekarang = Date.now()

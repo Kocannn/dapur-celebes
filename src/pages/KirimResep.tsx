@@ -43,7 +43,7 @@ export function KirimResep() {
   )
 
   const siteKey = (import.meta.env.VITE_TURNSTILE_SITE_KEY ?? '').trim()
-  const formAktif = siteKey.length > 0
+  const pakaiTurnstile = siteKey.length > 0
 
   const waktuMulaiRef = useRef<number>(0)
   const inputFotoRef = useRef<HTMLInputElement>(null)
@@ -168,7 +168,7 @@ export function KirimResep() {
 
   async function tanganiKirim(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!formAktif || status === 'mengirim' || sedangKompres) return
+    if (status === 'mengirim' || sedangKompres) return
 
     setPesanUmum('')
     setGalat({})
@@ -202,7 +202,7 @@ export function KirimResep() {
       return
     }
 
-    if (!tokenTurnstile) {
+    if (pakaiTurnstile && !tokenTurnstile) {
       setGalatTurnstile('Selesaikan verifikasi keamanan terlebih dahulu.')
       return
     }
@@ -270,25 +270,6 @@ export function KirimResep() {
             diterbitkan di ebook.
           </p>
         </header>
-
-        {!formAktif && (
-          <div
-            role="status"
-            className="mt-8 flex items-start gap-3 rounded-2xl border border-emas/40 bg-emas/10 p-5 text-sm leading-6 text-daun-tua"
-          >
-            <TriangleAlert
-              className="mt-0.5 size-5 shrink-0 text-terracotta"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-semibold">Form kontribusi belum aktif</p>
-              <p className="mt-1 text-tinta/75">
-                Pengelola belum mengaktifkan kunci keamanan untuk pengiriman
-                resep di situs ini.
-              </p>
-            </div>
-          </div>
-        )}
 
         {status === 'sukses' ? (
           <section
@@ -372,7 +353,7 @@ export function KirimResep() {
                   onChange={(e) => setNama(e.target.value)}
                   placeholder="Mis. Siti Rahma"
                   maxLength={BATAS.NAMA_MAKS}
-                  disabled={!formAktif || status === 'mengirim'}
+                  disabled={status === 'mengirim'}
                   aria-invalid={Boolean(galat.nama)}
                   aria-describedby={galat.nama ? 'galat-nama' : undefined}
                   className="h-11 rounded-xl bg-kertas"
@@ -397,7 +378,7 @@ export function KirimResep() {
                   onChange={(e) => setAsal(e.target.value)}
                   placeholder="Mis. Palu, Mandar, Makassar"
                   maxLength={BATAS.ASAL_MAKS}
-                  disabled={!formAktif || status === 'mengirim'}
+                  disabled={status === 'mengirim'}
                   aria-invalid={Boolean(galat.asal)}
                   aria-describedby={galat.asal ? 'galat-asal' : undefined}
                   className="h-11 rounded-xl bg-kertas"
@@ -424,7 +405,7 @@ export function KirimResep() {
                   onChange={(e) => setJudul(e.target.value)}
                   placeholder="Mis. Kaledo Khas Palu"
                   maxLength={BATAS.JUDUL_MAKS}
-                  disabled={!formAktif || status === 'mengirim'}
+                  disabled={status === 'mengirim'}
                   aria-invalid={Boolean(galat.judul)}
                   aria-describedby={galat.judul ? 'galat-judul' : undefined}
                   className="h-11 rounded-xl bg-kertas"
@@ -447,7 +428,7 @@ export function KirimResep() {
                   id="input-kategori"
                   value={kategori}
                   onChange={(e) => setKategori(e.target.value as KategoriResep)}
-                  disabled={!formAktif || status === 'mengirim'}
+                  disabled={status === 'mengirim'}
                   aria-invalid={Boolean(galat.kategori)}
                   aria-describedby={
                     galat.kategori ? 'galat-kategori' : undefined
@@ -482,7 +463,7 @@ export function KirimResep() {
                 onChange={(e) => setDeskripsi(e.target.value)}
                 placeholder="Ceritakan singkat 1–2 kalimat tentang cita rasa atau penyajian hidangan ini (minimal 20 karakter)."
                 maxLength={BATAS.DESKRIPSI_MAKS}
-                disabled={!formAktif || status === 'mengirim'}
+                disabled={status === 'mengirim'}
                 aria-invalid={Boolean(galat.deskripsi)}
                 aria-describedby={
                   galat.deskripsi ? 'galat-deskripsi' : undefined
@@ -516,7 +497,7 @@ export function KirimResep() {
                   value={waktuMenit}
                   onChange={(e) => setWaktuMenit(e.target.value)}
                   placeholder="Mis. 45"
-                  disabled={!formAktif || status === 'mengirim'}
+                  disabled={status === 'mengirim'}
                   aria-invalid={Boolean(galat.waktuMenit)}
                   aria-describedby={
                     galat.waktuMenit ? 'galat-waktu' : undefined
@@ -546,7 +527,7 @@ export function KirimResep() {
                   onChange={(e) => setPorsi(e.target.value)}
                   placeholder="Mis. 4 porsi"
                   maxLength={BATAS.PORSI_MAKS}
-                  disabled={!formAktif || status === 'mengirim'}
+                  disabled={status === 'mengirim'}
                   aria-invalid={Boolean(galat.porsi)}
                   aria-describedby={galat.porsi ? 'galat-porsi' : undefined}
                   className="h-11 rounded-xl bg-kertas"
@@ -575,7 +556,7 @@ export function KirimResep() {
                 value={bahanTeks}
                 onChange={(e) => setBahanTeks(e.target.value)}
                 placeholder={'250 gram tepung sagu\n125 gram kelapa parut\n1/2 sdt garam'}
-                disabled={!formAktif || status === 'mengirim'}
+                disabled={status === 'mengirim'}
                 aria-invalid={Boolean(galat.bahan)}
                 aria-describedby={galat.bahan ? 'galat-bahan' : undefined}
                 className={KELAS_TEXTAREA}
@@ -605,7 +586,7 @@ export function KirimResep() {
                 placeholder={
                   'Campur tepung sagu, kelapa parut, dan garam hingga rata.\nPanaskan wajan dengan api kecil lalu panggang adonan hingga matang.'
                 }
-                disabled={!formAktif || status === 'mengirim'}
+                disabled={status === 'mengirim'}
                 aria-invalid={Boolean(galat.langkah)}
                 aria-describedby={galat.langkah ? 'galat-langkah' : undefined}
                 className={KELAS_TEXTAREA}
@@ -636,7 +617,7 @@ export function KirimResep() {
                 value={tipsTeks}
                 onChange={(e) => setTipsTeks(e.target.value)}
                 placeholder="Gunakan api kecil agar bagian luar tidak cepat gosong."
-                disabled={!formAktif || status === 'mengirim'}
+                disabled={status === 'mengirim'}
                 aria-invalid={Boolean(galat.tips)}
                 aria-describedby={galat.tips ? 'galat-tips' : undefined}
                 className={KELAS_TEXTAREA}
@@ -667,7 +648,7 @@ export function KirimResep() {
                     type="button"
                     variant="outline"
                     onClick={tambahSumber}
-                    disabled={!formAktif || status === 'mengirim'}
+                    disabled={status === 'mengirim'}
                     className="min-h-11 gap-1.5 rounded-xl"
                   >
                     <Plus className="size-4" aria-hidden="true" />
@@ -687,7 +668,7 @@ export function KirimResep() {
                     onChange={(e) => ubahSumber(idx, 'label', e.target.value)}
                     placeholder="Nama sumber / buku / keluarga"
                     maxLength={BATAS.SUMBER_LABEL_MAKS}
-                    disabled={!formAktif || status === 'mengirim'}
+                    disabled={status === 'mengirim'}
                     className="h-11 rounded-xl bg-kertas"
                   />
                   <Input
@@ -697,14 +678,14 @@ export function KirimResep() {
                     onChange={(e) => ubahSumber(idx, 'url', e.target.value)}
                     placeholder="https://... (opsional)"
                     maxLength={BATAS.SUMBER_URL_MAKS}
-                    disabled={!formAktif || status === 'mengirim'}
+                    disabled={status === 'mengirim'}
                     className="h-11 rounded-xl bg-kertas"
                   />
                   <Button
                     type="button"
                     variant="outline"
                     onClick={() => hapusSumber(idx)}
-                    disabled={!formAktif || status === 'mengirim'}
+                    disabled={status === 'mengirim'}
                     aria-label={`Hapus sumber ${idx + 1}`}
                     className="min-h-11 rounded-xl px-3 text-destructive hover:text-destructive"
                   >
@@ -740,7 +721,7 @@ export function KirimResep() {
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={tanganiPilihFoto}
-                  disabled={!formAktif || status === 'mengirim' || sedangKompres}
+                  disabled={status === 'mengirim' || sedangKompres}
                   aria-describedby={galat.foto ? 'galat-foto' : undefined}
                   className="block w-full max-w-sm text-sm text-tinta file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-xl file:border file:border-border file:bg-daun-muda/70 file:px-4 file:text-sm file:font-semibold file:text-daun-tua hover:file:bg-daun-muda"
                 />
@@ -801,7 +782,7 @@ export function KirimResep() {
                   type="checkbox"
                   checked={persetujuan}
                   onChange={(e) => setPersetujuan(e.target.checked)}
-                  disabled={!formAktif || status === 'mengirim'}
+                  disabled={status === 'mengirim'}
                   aria-invalid={Boolean(galat.persetujuan)}
                   aria-describedby={
                     galat.persetujuan ? 'galat-persetujuan' : undefined
@@ -820,7 +801,7 @@ export function KirimResep() {
               )}
             </div>
 
-            {formAktif && (
+            {pakaiTurnstile && (
               <div className="space-y-2">
                 <WidgetTurnstile
                   siteKey={siteKey}
@@ -854,7 +835,7 @@ export function KirimResep() {
               </p>
               <Button
                 type="submit"
-                disabled={!formAktif || status === 'mengirim' || sedangKompres}
+                disabled={status === 'mengirim' || sedangKompres}
                 className="min-h-11 gap-2 px-6 font-semibold"
               >
                 {status === 'mengirim' ? (
