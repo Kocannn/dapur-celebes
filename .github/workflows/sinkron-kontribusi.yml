@@ -26,7 +26,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Sinkronkan PR kontribusi dengan main
+      - name: Sinkronkan PR kontribusi dengan master
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_BASE_BRANCH: master
         run: node scripts/sinkron-kontribusi.mjs

@@ -1,6 +1,6 @@
 const token = process.env.GITHUB_TOKEN?.trim()
 const repo = process.env.GITHUB_REPOSITORY?.trim()
-const baseBranch = process.env.GITHUB_BASE_BRANCH?.trim() || 'main'
+const baseBranchEnv = process.env.GITHUB_BASE_BRANCH?.trim() || ''
 
 if (!token || !repo) {
   console.error('GITHUB_TOKEN dan GITHUB_REPOSITORY wajib tersedia.')
@@ -19,7 +19,9 @@ function headerGitHub(accept = 'application/vnd.github+json') {
 }
 
 async function fetchGitHub(jalur, { method = 'GET', body, accept } = {}) {
-  const url = `https://api.github.com/repos/${repo}/${jalur}`
+  const url = jalur
+    ? `https://api.github.com/repos/${repo}/${jalur}`
+    : `https://api.github.com/repos/${repo}`
   const headers = headerGitHub(accept)
   let bodyStr
   if (body !== undefined) {
@@ -41,7 +43,18 @@ function encodeRef(ref) {
   return encodeURIComponent(ref).replace(/%2F/g, '/')
 }
 
+async function tentukanBaseBranch() {
+  if (baseBranchEnv) return baseBranchEnv
+  const res = await fetchGitHub('')
+  const info = await res.json()
+  return typeof info.default_branch === 'string' && info.default_branch.trim()
+    ? info.default_branch.trim()
+    : 'master'
+}
+
 async function main() {
+  const baseBranch = await tentukanBaseBranch()
+  console.log(`Menggunakan branch utama: ${baseBranch}`)
   const baseEnc = encodeRef(baseBranch)
 
   const mainRefRes = await fetchGitHub(`git/ref/heads/${baseEnc}`)
@@ -75,10 +88,12 @@ async function main() {
     const berlabel =
       Array.isArray(pr.labels) &&
       pr.labels.some((lbl) => lbl.name === 'kontribusi')
+    const punyaPenanda =
+      typeof pr.body === 'string' && REGEX_PENANDA_ID.test(pr.body)
     const repoSama = pr.head?.repo?.full_name === repo
     const branchValid =
       typeof pr.head?.ref === 'string' && pr.head.ref.startsWith('kontribusi/')
-    return berlabel && repoSama && branchValid
+    return repoSama && branchValid && (berlabel || punyaPenanda)
   })
 
   console.log(`Ditemukan ${prKontribusi.length} PR kontribusi terbuka.`)
@@ -100,9 +115,7 @@ async function main() {
         continue
       }
 
-      const compareRes = await fetchGitHub(
-        `compare/${encodeURIComponent(baseBranch)}...${encodeURIComponent(headRef)}`
-      )
+      const compareRes = await fetchGitHub(`compare/${mainSha}...${headSha}`)
       const compare = await compareRes.json()
       if (compare.behind_by === 0) {
         console.log(`PR #${pr.number} (${id}): sudah mutakhir, dilewati.`)
@@ -110,7 +123,7 @@ async function main() {
       }
 
       const headRecipesRes = await fetchGitHub(
-        `contents/public/recipes.json?ref=${encodeURIComponent(headRef)}`,
+        `contents/public/recipes.json?ref=${headSha}`,
         { accept: 'application/vnd.github.raw+json' }
       )
       const headRecipes = await headRecipesRes.json()
@@ -146,7 +159,7 @@ async function main() {
       if (typeof entri.gambar === 'string' && entri.gambar.startsWith('/')) {
         const pathGambar = `public${entri.gambar}`
         const gambarMetaRes = await fetchGitHub(
-          `contents/${encodeRef(pathGambar)}?ref=${encodeURIComponent(headRef)}`
+          `contents/${encodeRef(pathGambar)}?ref=${headSha}`
         )
         const gambarMeta = await gambarMetaRes.json()
         if (gambarMeta && typeof gambarMeta.sha === 'string') {

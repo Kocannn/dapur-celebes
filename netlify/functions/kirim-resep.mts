@@ -301,7 +301,7 @@ export default async function handler(
   const githubRepo = process.env.GITHUB_REPO?.trim() ?? ''
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY?.trim() ?? ''
   const salt = process.env.KONTRIBUSI_SALT?.trim() ?? ''
-  const baseBranch = process.env.GITHUB_BASE_BRANCH?.trim() || 'main'
+  const baseBranch = process.env.GITHUB_BASE_BRANCH?.trim() || 'master'
 
   if (
     !githubToken ||
