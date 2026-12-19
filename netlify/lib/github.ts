@@ -1,5 +1,11 @@
 import { Buffer } from 'node:buffer'
-import { buatSlug, type DataKontribusi } from '../../src/lib/aturan-kontribusi'
+import {
+  bolehDimodifikasiPengunjung,
+  buatSlug,
+  type DataEditKontribusi,
+  type DataHapusKontribusi,
+  type DataKontribusi,
+} from '../../src/lib/aturan-kontribusi'
 import type { Resep } from '../../src/types/resep'
 
 export interface KonfigGitHub {
@@ -17,13 +23,42 @@ export class GalatAntreanPenuh extends Error {
 
 export class GalatSlugKonflik extends Error {
   constructor() {
-    super('Judul resep yang sama sudah terlalu banyak di antrean.')
+    super('Permintaan serupa sudah terlalu banyak di antrean.')
     this.name = 'GalatSlugKonflik'
+  }
+}
+
+export class GalatResepTidakDitemukan extends Error {
+  constructor() {
+    super('Resep yang dimaksud tidak ditemukan.')
+    this.name = 'GalatResepTidakDitemukan'
+  }
+}
+
+export class GalatResepTerkunci extends Error {
+  constructor() {
+    super('Resep bawaan ebook dikunci dan tidak dapat diubah atau dihapus.')
+    this.name = 'GalatResepTerkunci'
+  }
+}
+
+export class GalatTidakAdaPerubahan extends Error {
+  constructor() {
+    super('Belum ada perubahan pada isi resep.')
+    this.name = 'GalatTidakAdaPerubahan'
   }
 }
 
 const MAKS_PR_ANTREAN = 25
 const LABEL_KONTRIBUSI = 'kontribusi'
+const REGEX_GAMBAR_KONTRIBUSI = /^\/foto\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/i
+
+interface EntriTreeGitHub {
+  path: string
+  mode: '100644'
+  type: 'blob'
+  sha: string | null
+}
 
 function headerGitHub(token: string, accept = 'application/vnd.github+json') {
   return {
@@ -86,17 +121,149 @@ export async function cekBatasAntrean(konfig: KonfigGitHub): Promise<void> {
   )
   const daftar = (await res.json()) as Array<{
     labels?: Array<{ name?: string }>
+    head?: { ref?: string }
   }>
 
-  const jumlah = daftar.filter(
-    (pr) =>
+  const jumlah = daftar.filter((pr) => {
+    const berlabel =
       Array.isArray(pr.labels) &&
       pr.labels.some((lbl) => lbl.name === LABEL_KONTRIBUSI)
-  ).length
+    const branchKontribusi =
+      typeof pr.head?.ref === 'string' && pr.head.ref.startsWith('kontribusi/')
+    return berlabel || branchKontribusi
+  }).length
 
   if (jumlah >= MAKS_PR_ANTREAN) {
     throw new GalatAntreanPenuh()
   }
+}
+
+function adalahGambarKontribusi(gambar: unknown): gambar is string {
+  return typeof gambar === 'string' && REGEX_GAMBAR_KONTRIBUSI.test(gambar)
+}
+
+function encodePath(jalur: string): string {
+  return encodeURIComponent(jalur).replace(/%2F/g, '/')
+}
+
+async function fileAdaDiBranch(
+  konfig: KonfigGitHub,
+  pathRepo: string,
+  branch: string
+): Promise<boolean> {
+  const res = await fetchGitHub(
+    konfig,
+    `contents/${encodePath(pathRepo)}?ref=${encodeURIComponent(branch)}`,
+    { izinkan404: true }
+  )
+  return res.status === 200
+}
+
+async function cariBranchUnik(
+  konfig: KonfigGitHub,
+  awalanBranch: string,
+  maksPercobaan: number
+): Promise<string> {
+  for (let i = 1; i <= maksPercobaan; i += 1) {
+    const kandidat = i === 1 ? awalanBranch : `${awalanBranch}-${i}`
+    const sudahAda = await refSudahAda(konfig, kandidat)
+    if (!sudahAda) return kandidat
+  }
+  throw new GalatSlugKonflik()
+}
+
+async function ambilKeadaanUtama(konfig: KonfigGitHub): Promise<{
+  mainSha: string
+  baseTreeSha: string
+  daftarResep: Resep[]
+}> {
+  const baseEnc = encodeURIComponent(konfig.baseBranch)
+
+  const refRes = await fetchGitHub(konfig, `git/ref/heads/${baseEnc}`)
+  const refData = (await refRes.json()) as { object: { sha: string } }
+  const mainSha = refData.object.sha
+
+  const commitRes = await fetchGitHub(konfig, `git/commits/${mainSha}`)
+  const commitData = (await commitRes.json()) as { tree: { sha: string } }
+  const baseTreeSha = commitData.tree.sha
+
+  const recipesRes = await fetchGitHub(
+    konfig,
+    `contents/public/recipes.json?ref=${baseEnc}`,
+    { accept: 'application/vnd.github.raw+json' }
+  )
+  const recipesMentah = (await recipesRes.json()) as unknown
+  if (!Array.isArray(recipesMentah)) {
+    throw new Error('public/recipes.json di branch utama bukan array.')
+  }
+
+  return {
+    mainSha,
+    baseTreeSha,
+    daftarResep: recipesMentah as Resep[],
+  }
+}
+
+async function terbitkanPrDariTree(
+  konfig: KonfigGitHub,
+  opsi: {
+    mainSha: string
+    baseTreeSha: string
+    treeEntries: EntriTreeGitHub[]
+    pesanCommit: string
+    namaBranch: string
+    judulPr: string
+    bodyPr: string
+  }
+): Promise<number> {
+  const treeRes = await fetchGitHub(konfig, 'git/trees', {
+    method: 'POST',
+    body: {
+      base_tree: opsi.baseTreeSha,
+      tree: opsi.treeEntries,
+    },
+  })
+  const treeData = (await treeRes.json()) as { sha: string }
+
+  const newCommitRes = await fetchGitHub(konfig, 'git/commits', {
+    method: 'POST',
+    body: {
+      message: opsi.pesanCommit,
+      tree: treeData.sha,
+      parents: [opsi.mainSha],
+    },
+  })
+  const newCommitData = (await newCommitRes.json()) as { sha: string }
+
+  await fetchGitHub(konfig, 'git/refs', {
+    method: 'POST',
+    body: {
+      ref: `refs/heads/${opsi.namaBranch}`,
+      sha: newCommitData.sha,
+    },
+  })
+
+  const prRes = await fetchGitHub(konfig, 'pulls', {
+    method: 'POST',
+    body: {
+      title: opsi.judulPr,
+      head: opsi.namaBranch,
+      base: konfig.baseBranch,
+      body: opsi.bodyPr,
+    },
+  })
+  const prData = (await prRes.json()) as { number: number }
+
+  try {
+    await fetchGitHub(konfig, `issues/${prData.number}/labels`, {
+      method: 'POST',
+      body: { labels: [LABEL_KONTRIBUSI] },
+    })
+  } catch (err) {
+    console.error('[kirim-resep] Gagal menambahkan label kontribusi:', err)
+  }
+
+  return prData.number
 }
 
 async function refSudahAda(
@@ -269,6 +436,7 @@ export async function buatPrKontribusi(
     '- [ ] **Setujui (ACC):** klik **Merge pull request** — situs akan terbit otomatis',
     '- [ ] **Tolak:** klik **Close pull request** lalu hapus branch ini',
     '',
+    '<!-- kontribusi-aksi: tambah -->',
     `<!-- kontribusi-id: ${id} -->`,
   ].join('\n')
 
@@ -293,4 +461,246 @@ export async function buatPrKontribusi(
   }
 
   return { id, nomorPr: prData.number }
+}
+
+export async function buatPrEditKontribusi(
+  konfig: KonfigGitHub,
+  data: DataEditKontribusi,
+  fotoWebp: Buffer | null
+): Promise<{ id: string; nomorPr: number }> {
+  const { mainSha, baseTreeSha, daftarResep } = await ambilKeadaanUtama(konfig)
+
+  const indeks = daftarResep.findIndex((r) => r && r.id === data.id)
+  if (indeks === -1) {
+    throw new GalatResepTidakDitemukan()
+  }
+
+  const entriLama = daftarResep[indeks]
+  if (!bolehDimodifikasiPengunjung(entriLama)) {
+    throw new GalatResepTerkunci()
+  }
+
+  let gambarBaru: string | null = entriLama.gambar
+  if (data.modeFoto === 'hapus') {
+    gambarBaru = null
+  } else if (data.modeFoto === 'ganti') {
+    if (!fotoWebp) {
+      throw new Error('Foto baru wajib tersedia saat modeFoto adalah ganti.')
+    }
+    gambarBaru = `/foto/${entriLama.id}.webp`
+  }
+
+  const entriBaru: Resep = {
+    id: entriLama.id,
+    judul: data.judul,
+    asal: data.asal,
+    kategori: data.kategori,
+    deskripsi: data.deskripsi,
+    gambar: gambarBaru,
+    waktuMenit: data.waktuMenit,
+    porsi: data.porsi,
+    bahan: data.bahan,
+    langkah: data.langkah,
+    tips: data.tips,
+    sumber: data.sumber,
+    statusKonten: 'siap',
+    kontributor: { nama: data.nama },
+  }
+
+  if (
+    JSON.stringify(entriBaru) === JSON.stringify(entriLama) &&
+    data.modeFoto !== 'ganti'
+  ) {
+    throw new GalatTidakAdaPerubahan()
+  }
+
+  const daftarBaru = daftarResep.map((item, i) =>
+    i === indeks ? entriBaru : item
+  )
+  const kontenRecipes = `${JSON.stringify(daftarBaru, null, 2)}\n`
+  const recipesBlobSha = await buatBlob(konfig, kontenRecipes, 'utf-8')
+
+  const treeEntries: EntriTreeGitHub[] = [
+    {
+      path: 'public/recipes.json',
+      mode: '100644',
+      type: 'blob',
+      sha: recipesBlobSha,
+    },
+  ]
+
+  if (data.modeFoto === 'ganti' && fotoWebp && gambarBaru) {
+    const fotoBlobSha = await buatBlob(
+      konfig,
+      fotoWebp.toString('base64'),
+      'base64'
+    )
+    treeEntries.push({
+      path: `public${gambarBaru}`,
+      mode: '100644',
+      type: 'blob',
+      sha: fotoBlobSha,
+    })
+
+    if (
+      adalahGambarKontribusi(entriLama.gambar) &&
+      entriLama.gambar !== gambarBaru
+    ) {
+      const pathLama = `public${entriLama.gambar}`
+      if (await fileAdaDiBranch(konfig, pathLama, konfig.baseBranch)) {
+        treeEntries.push({
+          path: pathLama,
+          mode: '100644',
+          type: 'blob',
+          sha: null,
+        })
+      }
+    }
+  } else if (
+    data.modeFoto === 'hapus' &&
+    adalahGambarKontribusi(entriLama.gambar)
+  ) {
+    const pathLama = `public${entriLama.gambar}`
+    if (await fileAdaDiBranch(konfig, pathLama, konfig.baseBranch)) {
+      treeEntries.push({
+        path: pathLama,
+        mode: '100644',
+        type: 'blob',
+        sha: null,
+      })
+    }
+  }
+
+  const namaBranch = await cariBranchUnik(
+    konfig,
+    `kontribusi/edit-${entriLama.id}`,
+    10
+  )
+
+  const judulAman = bersihkanInlineCode(entriBaru.judul)
+  const namaAman = bersihkanInlineCode(data.nama)
+  const namaLamaAman = bersihkanInlineCode(entriLama.kontributor?.nama ?? '-')
+  const alasanAman = bersihkanInlineCode(data.alasan)
+  const keteranganFoto =
+    data.modeFoto === 'ganti'
+      ? 'Diganti foto baru (WebP terkompresi)'
+      : data.modeFoto === 'hapus'
+        ? 'Foto dihapus'
+        : 'Tetap menggunakan foto sebelumnya'
+
+  const bodyPr = [
+    '## Usulan Edit Resep Kontributor',
+    '',
+    `- **ID resep:** \`${entriLama.id}\``,
+    `- **Judul:** \`${judulAman}\``,
+    `- **Nama kontributor sebelumnya:** \`${namaLamaAman}\``,
+    `- **Pengaju perubahan:** \`${namaAman}\``,
+    `- **Foto:** ${keteranganFoto}`,
+    `- **Alasan perubahan:** \`${alasanAman}\``,
+    '',
+    '### Daftar Periksa Admin',
+    '- [ ] Bandingkan diff `public/recipes.json` dan pastikan perubahan wajar & tidak merusak resep',
+    '- [ ] Periksa foto baru bila diganti',
+    '- [ ] Buka tautan **Deploy Preview** Netlify untuk mengecek tampilan',
+    '- [ ] **Setujui (ACC):** klik **Merge pull request** — situs akan diperbarui otomatis',
+    '- [ ] **Tolak:** klik **Close pull request** lalu hapus branch ini',
+    '',
+    '<!-- kontribusi-aksi: edit -->',
+    `<!-- kontribusi-id: ${entriLama.id} -->`,
+  ].join('\n')
+
+  const nomorPr = await terbitkanPrDariTree(konfig, {
+    mainSha,
+    baseTreeSha,
+    treeEntries,
+    pesanCommit: `kontribusi: edit resep "${entriBaru.judul}" (${entriLama.id})`,
+    namaBranch,
+    judulPr: `Edit resep: ${entriBaru.judul}`,
+    bodyPr,
+  })
+
+  return { id: entriLama.id, nomorPr }
+}
+
+export async function buatPrHapusKontribusi(
+  konfig: KonfigGitHub,
+  data: DataHapusKontribusi
+): Promise<{ id: string; nomorPr: number }> {
+  const { mainSha, baseTreeSha, daftarResep } = await ambilKeadaanUtama(konfig)
+
+  const entriLama = daftarResep.find((r) => r && r.id === data.id)
+  if (!entriLama) {
+    throw new GalatResepTidakDitemukan()
+  }
+
+  if (!bolehDimodifikasiPengunjung(entriLama)) {
+    throw new GalatResepTerkunci()
+  }
+
+  const daftarBaru = daftarResep.filter((r) => r && r.id !== entriLama.id)
+  const kontenRecipes = `${JSON.stringify(daftarBaru, null, 2)}\n`
+  const recipesBlobSha = await buatBlob(konfig, kontenRecipes, 'utf-8')
+
+  const treeEntries: EntriTreeGitHub[] = [
+    {
+      path: 'public/recipes.json',
+      mode: '100644',
+      type: 'blob',
+      sha: recipesBlobSha,
+    },
+  ]
+
+  if (adalahGambarKontribusi(entriLama.gambar)) {
+    const pathLama = `public${entriLama.gambar}`
+    if (await fileAdaDiBranch(konfig, pathLama, konfig.baseBranch)) {
+      treeEntries.push({
+        path: pathLama,
+        mode: '100644',
+        type: 'blob',
+        sha: null,
+      })
+    }
+  }
+
+  const namaBranch = await cariBranchUnik(
+    konfig,
+    `kontribusi/hapus-${entriLama.id}`,
+    5
+  )
+
+  const judulAman = bersihkanInlineCode(entriLama.judul)
+  const namaAman = bersihkanInlineCode(data.nama)
+  const namaAsliAman = bersihkanInlineCode(entriLama.kontributor?.nama ?? '-')
+  const alasanAman = bersihkanInlineCode(data.alasan)
+
+  const bodyPr = [
+    '## Pengajuan Hapus Resep Kontributor',
+    '',
+    `- **ID resep:** \`${entriLama.id}\``,
+    `- **Judul resep:** \`${judulAman}\``,
+    `- **Kontributor asli:** \`${namaAsliAman}\``,
+    `- **Pengaju penghapusan:** \`${namaAman}\``,
+    `- **Alasan penghapusan:** \`${alasanAman}\``,
+    '',
+    '### Daftar Periksa Admin',
+    '- [ ] Pastikan alasan penghapusan sah dan bukan penyalahgunaan pihak lain',
+    '- [ ] Periksa diff `public/recipes.json` (dan penghapusan foto terkait bila ada)',
+    '- [ ] **Setujui (ACC):** klik **Merge pull request** untuk menghapus resep dari situs',
+    '- [ ] **Tolak:** klik **Close pull request** lalu hapus branch ini',
+    '',
+    '<!-- kontribusi-aksi: hapus -->',
+    `<!-- kontribusi-id: ${entriLama.id} -->`,
+  ].join('\n')
+
+  const nomorPr = await terbitkanPrDariTree(konfig, {
+    mainSha,
+    baseTreeSha,
+    treeEntries,
+    pesanCommit: `kontribusi: hapus resep "${entriLama.judul}" (${entriLama.id})`,
+    namaBranch,
+    judulPr: `Hapus resep: ${entriLama.judul}`,
+    bodyPr,
+  })
+
+  return { id: entriLama.id, nomorPr }
 }

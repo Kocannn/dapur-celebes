@@ -8,6 +8,9 @@ if (!token || !repo) {
 }
 
 const REGEX_PENANDA_ID = /<!--\s*kontribusi-id:\s*([a-z0-9-]+)\s*-->/
+const REGEX_PENANDA_AKSI =
+  /<!--\s*kontribusi-aksi:\s*(tambah|edit|hapus)\s*-->/
+const REGEX_GAMBAR_KONTRIBUSI = /^\/foto\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/i
 
 function headerGitHub(accept = 'application/vnd.github+json') {
   return {
@@ -18,7 +21,10 @@ function headerGitHub(accept = 'application/vnd.github+json') {
   }
 }
 
-async function fetchGitHub(jalur, { method = 'GET', body, accept } = {}) {
+async function fetchGitHub(
+  jalur,
+  { method = 'GET', body, accept, izinkan404 = false } = {}
+) {
   const url = jalur
     ? `https://api.github.com/repos/${repo}/${jalur}`
     : `https://api.github.com/repos/${repo}`
@@ -30,6 +36,9 @@ async function fetchGitHub(jalur, { method = 'GET', body, accept } = {}) {
   }
 
   const res = await fetch(url, { method, headers, body: bodyStr })
+  if (izinkan404 && res.status === 404) {
+    return res
+  }
   if (!res.ok) {
     const teks = await res.text().catch(() => '')
     throw new Error(
@@ -41,6 +50,19 @@ async function fetchGitHub(jalur, { method = 'GET', body, accept } = {}) {
 
 function encodeRef(ref) {
   return encodeURIComponent(ref).replace(/%2F/g, '/')
+}
+
+function adalahGambarKontribusi(gambar) {
+  return typeof gambar === 'string' && REGEX_GAMBAR_KONTRIBUSI.test(gambar)
+}
+
+async function ambilMetaFileDiRef(pathFile, ref) {
+  const res = await fetchGitHub(
+    `contents/${encodeRef(pathFile)}?ref=${encodeURIComponent(ref)}`,
+    { izinkan404: true }
+  )
+  if (res.status === 404) return null
+  return res.json()
 }
 
 async function tentukanBaseBranch() {
@@ -102,75 +124,172 @@ async function main() {
     const headRef = pr.head.ref
     const headSha = pr.head.sha
     try {
-      const cocok =
-        typeof pr.body === 'string' ? pr.body.match(REGEX_PENANDA_ID) : null
-      if (!cocok) {
-        console.warn(`PR #${pr.number}: penanda kontribusi-id tidak ditemukan, dilewati.`)
+      const bodyStr = typeof pr.body === 'string' ? pr.body : ''
+      const cocokId = bodyStr.match(REGEX_PENANDA_ID)
+      if (!cocokId) {
+        console.warn(
+          `PR #${pr.number}: penanda kontribusi-id tidak ditemukan, dilewati.`
+        )
         continue
       }
-      const id = cocok[1]
-
-      if (idDiMain.has(id)) {
-        console.log(`PR #${pr.number} (${id}): sudah ada di ${baseBranch}, dilewati.`)
-        continue
-      }
+      const id = cocokId[1]
+      const cocokAksi = bodyStr.match(REGEX_PENANDA_AKSI)
+      const aksi = cocokAksi ? cocokAksi[1] : 'tambah'
 
       const compareRes = await fetchGitHub(`compare/${mainSha}...${headSha}`)
       const compare = await compareRes.json()
       if (compare.behind_by === 0) {
-        console.log(`PR #${pr.number} (${id}): sudah mutakhir, dilewati.`)
+        console.log(`PR #${pr.number} (${aksi} ${id}): sudah mutakhir, dilewati.`)
         continue
       }
 
-      const headRecipesRes = await fetchGitHub(
-        `contents/public/recipes.json?ref=${headSha}`,
-        { accept: 'application/vnd.github.raw+json' }
-      )
-      const headRecipes = await headRecipesRes.json()
-      if (!Array.isArray(headRecipes)) {
-        console.warn(`PR #${pr.number} (${id}): recipes.json bukan array, dilewati.`)
-        continue
-      }
+      let recipesBaru = null
+      const treeEntries = []
 
-      const entri = headRecipes.find((r) => r && r.id === id)
-      if (!entri) {
-        console.warn(
-          `PR #${pr.number} (${id}): entri tidak ditemukan di head, dilewati.`
+      if (aksi === 'tambah') {
+        if (idDiMain.has(id)) {
+          console.log(
+            `PR #${pr.number} (${id}): sudah ada di ${baseBranch}, dilewati.`
+          )
+          continue
+        }
+
+        const headRecipesRes = await fetchGitHub(
+          `contents/public/recipes.json?ref=${headSha}`,
+          { accept: 'application/vnd.github.raw+json' }
         )
-        continue
+        const headRecipes = await headRecipesRes.json()
+        if (!Array.isArray(headRecipes)) {
+          console.warn(
+            `PR #${pr.number} (${id}): recipes.json bukan array, dilewati.`
+          )
+          continue
+        }
+
+        const entri = headRecipes.find((r) => r && r.id === id)
+        if (!entri) {
+          console.warn(
+            `PR #${pr.number} (${id}): entri tidak ditemukan di head, dilewati.`
+          )
+          continue
+        }
+
+        recipesBaru = [...mainRecipes, entri]
+
+        if (adalahGambarKontribusi(entri.gambar)) {
+          const pathGambar = `public${entri.gambar}`
+          const meta = await ambilMetaFileDiRef(pathGambar, headSha)
+          if (meta && typeof meta.sha === 'string') {
+            treeEntries.push({
+              path: pathGambar,
+              mode: '100644',
+              type: 'blob',
+              sha: meta.sha,
+            })
+          }
+        }
+      } else if (aksi === 'edit') {
+        if (!idDiMain.has(id)) {
+          console.log(
+            `PR #${pr.number} (edit ${id}): resep sudah tidak ada di ${baseBranch}, dilewati.`
+          )
+          continue
+        }
+
+        const headRecipesRes = await fetchGitHub(
+          `contents/public/recipes.json?ref=${headSha}`,
+          { accept: 'application/vnd.github.raw+json' }
+        )
+        const headRecipes = await headRecipesRes.json()
+        if (!Array.isArray(headRecipes)) {
+          console.warn(
+            `PR #${pr.number} (edit ${id}): recipes.json bukan array, dilewati.`
+          )
+          continue
+        }
+
+        const entriHead = headRecipes.find((r) => r && r.id === id)
+        const entriMain = mainRecipes.find((r) => r && r.id === id)
+        if (!entriHead || !entriMain) {
+          console.warn(
+            `PR #${pr.number} (edit ${id}): entri tidak ditemukan, dilewati.`
+          )
+          continue
+        }
+
+        recipesBaru = mainRecipes.map((r) => (r && r.id === id ? entriHead : r))
+
+        if (adalahGambarKontribusi(entriHead.gambar)) {
+          const pathBaru = `public${entriHead.gambar}`
+          const metaHead = await ambilMetaFileDiRef(pathBaru, headSha)
+          if (metaHead && typeof metaHead.sha === 'string') {
+            treeEntries.push({
+              path: pathBaru,
+              mode: '100644',
+              type: 'blob',
+              sha: metaHead.sha,
+            })
+          }
+        }
+
+        if (
+          adalahGambarKontribusi(entriMain.gambar) &&
+          entriMain.gambar !== entriHead.gambar
+        ) {
+          const pathLama = `public${entriMain.gambar}`
+          const [metaMain, metaHeadLama] = await Promise.all([
+            ambilMetaFileDiRef(pathLama, mainSha),
+            ambilMetaFileDiRef(pathLama, headSha),
+          ])
+          if (metaMain && !metaHeadLama) {
+            treeEntries.push({
+              path: pathLama,
+              mode: '100644',
+              type: 'blob',
+              sha: null,
+            })
+          }
+        }
+      } else if (aksi === 'hapus') {
+        if (!idDiMain.has(id)) {
+          console.log(
+            `PR #${pr.number} (hapus ${id}): resep sudah terhapus di ${baseBranch}, dilewati.`
+          )
+          continue
+        }
+
+        const entriMain = mainRecipes.find((r) => r && r.id === id)
+        recipesBaru = mainRecipes.filter((r) => r && r.id !== id)
+
+        if (entriMain && adalahGambarKontribusi(entriMain.gambar)) {
+          const pathLama = `public${entriMain.gambar}`
+          const metaMain = await ambilMetaFileDiRef(pathLama, mainSha)
+          if (metaMain) {
+            treeEntries.push({
+              path: pathLama,
+              mode: '100644',
+              type: 'blob',
+              sha: null,
+            })
+          }
+        }
       }
 
-      const kontenBaru = `${JSON.stringify([...mainRecipes, entri], null, 2)}\n`
+      if (!recipesBaru) continue
+
+      const kontenBaru = `${JSON.stringify(recipesBaru, null, 2)}\n`
       const blobRes = await fetchGitHub('git/blobs', {
         method: 'POST',
         body: { content: kontenBaru, encoding: 'utf-8' },
       })
       const blobData = await blobRes.json()
 
-      const treeEntries = [
-        {
-          path: 'public/recipes.json',
-          mode: '100644',
-          type: 'blob',
-          sha: blobData.sha,
-        },
-      ]
-
-      if (typeof entri.gambar === 'string' && entri.gambar.startsWith('/')) {
-        const pathGambar = `public${entri.gambar}`
-        const gambarMetaRes = await fetchGitHub(
-          `contents/${encodeRef(pathGambar)}?ref=${headSha}`
-        )
-        const gambarMeta = await gambarMetaRes.json()
-        if (gambarMeta && typeof gambarMeta.sha === 'string') {
-          treeEntries.push({
-            path: pathGambar,
-            mode: '100644',
-            type: 'blob',
-            sha: gambarMeta.sha,
-          })
-        }
-      }
+      treeEntries.unshift({
+        path: 'public/recipes.json',
+        mode: '100644',
+        type: 'blob',
+        sha: blobData.sha,
+      })
 
       const treeRes = await fetchGitHub('git/trees', {
         method: 'POST',
@@ -184,7 +303,7 @@ async function main() {
       const commitRes = await fetchGitHub('git/commits', {
         method: 'POST',
         body: {
-          message: `sinkron kontribusi ${id} dengan ${baseBranch}`,
+          message: `sinkron kontribusi ${aksi} ${id} dengan ${baseBranch}`,
           tree: treeData.sha,
           parents: [headSha, mainSha],
         },
@@ -199,7 +318,7 @@ async function main() {
         },
       })
 
-      console.log(`PR #${pr.number} (${id}): berhasil disinkronkan.`)
+      console.log(`PR #${pr.number} (${aksi} ${id}): berhasil disinkronkan.`)
     } catch (err) {
       console.error(`PR #${pr.number} (${headRef}): gagal disinkronkan:`, err)
     }

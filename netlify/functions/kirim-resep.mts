@@ -5,13 +5,20 @@ import { getStore } from '@netlify/blobs'
 import sharp from 'sharp'
 import {
   BATAS,
+  validasiEditKontribusi,
+  validasiHapusKontribusi,
   validasiKontribusi,
 } from '../../src/lib/aturan-kontribusi'
 import {
+  buatPrEditKontribusi,
+  buatPrHapusKontribusi,
   buatPrKontribusi,
   cekBatasAntrean,
   GalatAntreanPenuh,
+  GalatResepTerkunci,
+  GalatResepTidakDitemukan,
   GalatSlugKonflik,
+  GalatTidakAdaPerubahan,
   type KonfigGitHub,
 } from '../lib/github'
 
@@ -459,26 +466,12 @@ export default async function handler(
     })
   }
 
-  const hasilValidasi = validasiKontribusi(record)
-  if (!hasilValidasi.ok) {
-    return responJson(422, {
+  const aksi = record.aksi === undefined ? 'tambah' : record.aksi
+  if (aksi !== 'tambah' && aksi !== 'edit' && aksi !== 'hapus') {
+    return responJson(400, {
       ok: false,
-      pesan: 'Mohon periksa kembali kolom yang masih kurang tepat.',
-      galat: hasilValidasi.galat,
+      pesan: 'Aksi permintaan tidak dikenal.',
     })
-  }
-
-  let fotoWebp: Buffer | null = null
-  if (record.foto !== undefined && record.foto !== null) {
-    const hasilFoto = await prosesFotoServer(record.foto)
-    if (!hasilFoto.ok) {
-      return responJson(422, {
-        ok: false,
-        pesan: hasilFoto.pesan,
-        galat: { foto: hasilFoto.pesan },
-      })
-    }
-    fotoWebp = hasilFoto.buffer
   }
 
   const konfigGitHub: KonfigGitHub = {
@@ -487,27 +480,167 @@ export default async function handler(
     baseBranch,
   }
 
-  try {
-    await cekBatasAntrean(konfigGitHub)
-    await buatPrKontribusi(konfigGitHub, hasilValidasi.data, fotoWebp)
-  } catch (err) {
-    if (err instanceof GalatAntreanPenuh) {
-      return responJson(429, {
+  let pesanSukses = 'Terima kasih! Resep Anda menunggu persetujuan admin.'
+
+  if (aksi === 'tambah') {
+    const hasilValidasi = validasiKontribusi(record)
+    if (!hasilValidasi.ok) {
+      return responJson(422, {
         ok: false,
-        pesan: 'Antrean kontribusi sedang penuh. Silakan coba lagi nanti.',
+        pesan: 'Mohon periksa kembali kolom yang masih kurang tepat.',
+        galat: hasilValidasi.galat,
       })
     }
-    if (err instanceof GalatSlugKonflik) {
-      return responJson(409, {
+
+    let fotoWebp: Buffer | null = null
+    if (record.foto !== undefined && record.foto !== null) {
+      const hasilFoto = await prosesFotoServer(record.foto)
+      if (!hasilFoto.ok) {
+        return responJson(422, {
+          ok: false,
+          pesan: hasilFoto.pesan,
+          galat: { foto: hasilFoto.pesan },
+        })
+      }
+      fotoWebp = hasilFoto.buffer
+    }
+
+    try {
+      await cekBatasAntrean(konfigGitHub)
+      await buatPrKontribusi(konfigGitHub, hasilValidasi.data, fotoWebp)
+    } catch (err) {
+      if (err instanceof GalatAntreanPenuh) {
+        return responJson(429, {
+          ok: false,
+          pesan: 'Antrean kontribusi sedang penuh. Silakan coba lagi nanti.',
+        })
+      }
+      if (err instanceof GalatSlugKonflik) {
+        return responJson(409, {
+          ok: false,
+          pesan: 'Resep dengan judul serupa sudah terlalu banyak di antrean. Coba bedakan judulnya.',
+        })
+      }
+      console.error('[kirim-resep] Gagal menyimpan kontribusi ke GitHub:', err)
+      return responJson(502, {
         ok: false,
-        pesan: 'Resep dengan judul serupa sudah terlalu banyak di antrean. Coba bedakan judulnya.',
+        pesan: 'Terjadi gangguan saat mengirim resep. Silakan coba lagi nanti.',
       })
     }
-    console.error('[kirim-resep] Gagal menyimpan kontribusi ke GitHub:', err)
-    return responJson(502, {
-      ok: false,
-      pesan: 'Terjadi gangguan saat mengirim resep. Silakan coba lagi nanti.',
-    })
+  } else if (aksi === 'edit') {
+    const hasilValidasi = validasiEditKontribusi(record)
+    if (!hasilValidasi.ok) {
+      return responJson(422, {
+        ok: false,
+        pesan:
+          hasilValidasi.galat.umum ||
+          'Mohon periksa kembali kolom yang masih kurang tepat.',
+        galat: hasilValidasi.galat,
+      })
+    }
+
+    let fotoWebp: Buffer | null = null
+    if (hasilValidasi.data.modeFoto === 'ganti') {
+      if (record.foto === undefined || record.foto === null) {
+        return responJson(422, {
+          ok: false,
+          pesan: 'Unggah foto baru terlebih dahulu untuk mengganti foto.',
+          galat: { foto: 'Unggah foto baru terlebih dahulu.' },
+        })
+      }
+      const hasilFoto = await prosesFotoServer(record.foto)
+      if (!hasilFoto.ok) {
+        return responJson(422, {
+          ok: false,
+          pesan: hasilFoto.pesan,
+          galat: { foto: hasilFoto.pesan },
+        })
+      }
+      fotoWebp = hasilFoto.buffer
+    }
+
+    try {
+      await cekBatasAntrean(konfigGitHub)
+      await buatPrEditKontribusi(konfigGitHub, hasilValidasi.data, fotoWebp)
+      pesanSukses =
+        'Terima kasih! Usulan perubahan resep menunggu persetujuan admin.'
+    } catch (err) {
+      if (err instanceof GalatResepTidakDitemukan) {
+        return responJson(404, { ok: false, pesan: err.message })
+      }
+      if (err instanceof GalatResepTerkunci) {
+        return responJson(403, { ok: false, pesan: err.message })
+      }
+      if (err instanceof GalatTidakAdaPerubahan) {
+        return responJson(422, {
+          ok: false,
+          pesan: err.message,
+          galat: { umum: err.message },
+        })
+      }
+      if (err instanceof GalatAntreanPenuh) {
+        return responJson(429, {
+          ok: false,
+          pesan: 'Antrean kontribusi sedang penuh. Silakan coba lagi nanti.',
+        })
+      }
+      if (err instanceof GalatSlugKonflik) {
+        return responJson(409, {
+          ok: false,
+          pesan:
+            'Usulan edit untuk resep ini sudah terlalu banyak di antrean. Tunggu admin meninjau terlebih dahulu.',
+        })
+      }
+      console.error('[kirim-resep] Gagal membuat PR edit di GitHub:', err)
+      return responJson(502, {
+        ok: false,
+        pesan: 'Terjadi gangguan saat mengirim perubahan resep. Silakan coba lagi nanti.',
+      })
+    }
+  } else {
+    const hasilValidasi = validasiHapusKontribusi(record)
+    if (!hasilValidasi.ok) {
+      return responJson(422, {
+        ok: false,
+        pesan:
+          hasilValidasi.galat.umum ||
+          'Mohon periksa kembali kolom yang masih kurang tepat.',
+        galat: hasilValidasi.galat,
+      })
+    }
+
+    try {
+      await cekBatasAntrean(konfigGitHub)
+      await buatPrHapusKontribusi(konfigGitHub, hasilValidasi.data)
+      pesanSukses =
+        'Permintaan penghapusan resep telah dikirim dan menunggu persetujuan admin.'
+    } catch (err) {
+      if (err instanceof GalatResepTidakDitemukan) {
+        return responJson(404, { ok: false, pesan: err.message })
+      }
+      if (err instanceof GalatResepTerkunci) {
+        return responJson(403, { ok: false, pesan: err.message })
+      }
+      if (err instanceof GalatAntreanPenuh) {
+        return responJson(429, {
+          ok: false,
+          pesan: 'Antrean kontribusi sedang penuh. Silakan coba lagi nanti.',
+        })
+      }
+      if (err instanceof GalatSlugKonflik) {
+        return responJson(409, {
+          ok: false,
+          pesan:
+            'Permintaan penghapusan untuk resep ini sudah ada di antrean admin.',
+        })
+      }
+      console.error('[kirim-resep] Gagal membuat PR hapus di GitHub:', err)
+      return responJson(502, {
+        ok: false,
+        pesan:
+          'Terjadi gangguan saat mengirim permintaan penghapusan. Silakan coba lagi nanti.',
+      })
+    }
   }
 
   try {
@@ -524,7 +657,7 @@ export default async function handler(
 
   return responJson(201, {
     ok: true,
-    pesan: 'Terima kasih! Resep Anda menunggu persetujuan admin.',
+    pesan: pesanSukses,
   })
 }
 

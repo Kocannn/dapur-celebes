@@ -1,4 +1,20 @@
-import { KATEGORI, type KategoriResep, type Sumber } from '../types/resep'
+import { KATEGORI, type KategoriResep, type Resep, type Sumber } from '../types/resep'
+
+export const ID_RESEP_BAWAAN: ReadonlySet<string> = new Set([
+  'tobaro-dange-sagu',
+  'tobaro-dange-ketan-hitam',
+  'sup-ubi-khas-palu',
+  'bubur-kaili',
+  'bolu-paranggi',
+  'sarabba',
+])
+
+export function bolehDimodifikasiPengunjung(
+  resep: Pick<Resep, 'id' | 'kontributor'>
+): boolean {
+  if (ID_RESEP_BAWAAN.has(resep.id)) return false
+  return Boolean(resep.kontributor && resep.kontributor.nama.trim().length > 0)
+}
 
 export const BATAS = {
   NAMA_MIN: 2,
@@ -9,6 +25,9 @@ export const BATAS = {
   ASAL_MAKS: 60,
   DESKRIPSI_MIN: 20,
   DESKRIPSI_MAKS: 500,
+  ALASAN_MIN: 10,
+  ALASAN_MAKS: 300,
+  ID_MAKS: 80,
   PORSI_MAKS: 40,
   WAKTU_MIN: 1,
   WAKTU_MAKS: 1440,
@@ -45,8 +64,30 @@ export interface DataKontribusi {
   sumber: Sumber[]
 }
 
+export type ModeFotoEdit = 'tetap' | 'ganti' | 'hapus'
+
+export interface DataEditKontribusi extends DataKontribusi {
+  id: string
+  alasan: string
+  modeFoto: ModeFotoEdit
+}
+
+export interface DataHapusKontribusi {
+  id: string
+  nama: string
+  alasan: string
+}
+
 export type HasilValidasiKontribusi =
   | { ok: true; data: DataKontribusi }
+  | { ok: false; galat: Record<string, string> }
+
+export type HasilValidasiEditKontribusi =
+  | { ok: true; data: DataEditKontribusi }
+  | { ok: false; galat: Record<string, string> }
+
+export type HasilValidasiHapusKontribusi =
+  | { ok: true; data: DataHapusKontribusi }
   | { ok: false; galat: Record<string, string> }
 
 // eslint-disable-next-line no-control-regex
@@ -350,6 +391,136 @@ export function validasiKontribusi(input: unknown): HasilValidasiKontribusi {
       langkah,
       tips,
       sumber,
+    },
+  }
+}
+
+function validasiIdTarget(
+  nilai: unknown,
+  pesanTerkunci: string
+): { ok: true; id: string } | { ok: false; pesan: string } {
+  const id = typeof nilai === 'string' ? bersihkanTeks(nilai) : ''
+  if (!id || id.length > BATAS.ID_MAKS || !REGEX_SLUG.test(id)) {
+    return { ok: false, pesan: 'ID resep tidak valid.' }
+  }
+  if (ID_RESEP_BAWAAN.has(id)) {
+    return { ok: false, pesan: pesanTerkunci }
+  }
+  return { ok: true, id }
+}
+
+const MODE_FOTO_VALID: readonly ModeFotoEdit[] = ['tetap', 'ganti', 'hapus']
+
+export function validasiEditKontribusi(
+  input: unknown
+): HasilValidasiEditKontribusi {
+  if (!adalahObjekBiasa(input)) {
+    return {
+      ok: false,
+      galat: { umum: 'Format data kiriman tidak valid.' },
+    }
+  }
+
+  const galat: Record<string, string> = {}
+
+  const cekId = validasiIdTarget(
+    input.id,
+    'Resep bawaan ebook dikunci dan tidak dapat diubah.'
+  )
+  if (!cekId.ok) {
+    galat.umum = cekId.pesan
+  }
+
+  const alasan =
+    typeof input.alasan === 'string' ? bersihkanTeks(input.alasan) : ''
+  if (alasan.length < BATAS.ALASAN_MIN || alasan.length > BATAS.ALASAN_MAKS) {
+    galat.alasan = `Alasan perubahan wajib ${BATAS.ALASAN_MIN}–${BATAS.ALASAN_MAKS} karakter.`
+  } else if (mengandungTautan(alasan)) {
+    galat.alasan = 'Alasan perubahan tidak boleh mengandung tautan.'
+  }
+
+  let modeFoto: ModeFotoEdit = 'tetap'
+  if (input.modeFoto !== undefined && input.modeFoto !== null) {
+    if (
+      typeof input.modeFoto !== 'string' ||
+      !(MODE_FOTO_VALID as readonly string[]).includes(input.modeFoto)
+    ) {
+      galat.foto = 'Mode pengelolaan foto tidak valid.'
+    } else {
+      modeFoto = input.modeFoto as ModeFotoEdit
+    }
+  }
+
+  const hasilResep = validasiKontribusi(input)
+  if (!hasilResep.ok) {
+    Object.assign(galat, hasilResep.galat)
+  }
+
+  if (Object.keys(galat).length > 0 || !hasilResep.ok || !cekId.ok) {
+    return { ok: false, galat }
+  }
+
+  return {
+    ok: true,
+    data: {
+      ...hasilResep.data,
+      id: cekId.id,
+      alasan,
+      modeFoto,
+    },
+  }
+}
+
+export function validasiHapusKontribusi(
+  input: unknown
+): HasilValidasiHapusKontribusi {
+  if (!adalahObjekBiasa(input)) {
+    return {
+      ok: false,
+      galat: { umum: 'Format data kiriman tidak valid.' },
+    }
+  }
+
+  const galat: Record<string, string> = {}
+
+  const cekId = validasiIdTarget(
+    input.id,
+    'Resep bawaan ebook dikunci dan tidak dapat dihapus.'
+  )
+  if (!cekId.ok) {
+    galat.umum = cekId.pesan
+  }
+
+  const nama = typeof input.nama === 'string' ? bersihkanTeks(input.nama) : ''
+  if (nama.length < BATAS.NAMA_MIN || nama.length > BATAS.NAMA_MAKS) {
+    galat.nama = `Nama pengaju wajib ${BATAS.NAMA_MIN}–${BATAS.NAMA_MAKS} karakter.`
+  } else if (mengandungTautan(nama)) {
+    galat.nama = 'Nama pengaju tidak boleh mengandung tautan.'
+  }
+
+  const alasan =
+    typeof input.alasan === 'string' ? bersihkanTeks(input.alasan) : ''
+  if (alasan.length < BATAS.ALASAN_MIN || alasan.length > BATAS.ALASAN_MAKS) {
+    galat.alasan = `Alasan penghapusan wajib ${BATAS.ALASAN_MIN}–${BATAS.ALASAN_MAKS} karakter.`
+  } else if (mengandungTautan(alasan)) {
+    galat.alasan = 'Alasan penghapusan tidak boleh mengandung tautan.'
+  }
+
+  if (input.persetujuan !== true) {
+    galat.persetujuan =
+      'Anda harus menyetujui konfirmasi pengajuan penghapusan.'
+  }
+
+  if (Object.keys(galat).length > 0 || !cekId.ok) {
+    return { ok: false, galat }
+  }
+
+  return {
+    ok: true,
+    data: {
+      id: cekId.id,
+      nama,
+      alasan,
     },
   }
 }

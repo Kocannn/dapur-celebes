@@ -11,8 +11,10 @@ import {
 import { ChecklistBahan } from '@/components/ChecklistBahan'
 import { LangkahResep } from '@/components/LangkahResep'
 import { NavigasiResep } from '@/components/NavigasiResep'
+import { PanelKelolaKontribusi } from '@/components/PanelKelolaKontribusi'
 import { TombolBagikan } from '@/components/TombolBagikan'
 import { Badge } from '@/components/ui/badge'
+import { bolehDimodifikasiPengunjung } from '@/lib/aturan-kontribusi'
 import { useDataEbook } from '@/lib/data-context'
 import { WARNA_KATEGORI } from '@/lib/kategori'
 import { useMetaHalaman } from '@/lib/useMetaHalaman'
@@ -304,6 +306,10 @@ export function DetailResep() {
                 ))}
               </ul>
             </section>
+          )}
+
+          {bolehDimodifikasiPengunjung(resep) && (
+            <PanelKelolaKontribusi resep={resep} />
           )}
 
           <div className="pt-2">
