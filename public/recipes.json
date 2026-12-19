@@ -290,5 +290,58 @@
       }
     ],
     "statusKonten": "siap"
+  },
+  {
+    "id": "mangut-lele-2",
+    "judul": "Mangut Lele",
+    "asal": "Lampung",
+    "kategori": "Makanan Berkuah",
+    "deskripsi": "Sepanjang 2026 ternyata masakan tipe ini jadi salah satu favorite anak-anak. Untuk apresiasi TimLo Palembang, aku pakai resepnya Mbak @anda_rani, hanya saja ikannya aku ganti lele, karena lel yang ada di dapur. Terimakasih banyak ya, Mbak, resepnya mantuliti. #ResepFavorit2026 #Wongkito_CSTimlo2026 #CSAndarani #CookpadCommunity_Palembang",
+    "gambar": "/foto/mangut-lele-2.webp",
+    "waktuMenit": 60,
+    "porsi": "3",
+    "bahan": [
+      "4 ekor ikan lele",
+      "Secukupnya bumbu marinasi instan",
+      "6 buah cabe rawit (bisa lebih jika suka)",
+      "Secukupnya daun kemangi (aku skip)",
+      "150 ml santan",
+      "50 ml air (secukupnya)",
+      "1 sdm larutan asam jawa",
+      "Secukupnya gula, garam, kaldu bubuk dan merica",
+      "Secukupnya minyak untuk menumis",
+      "Bumbu Halus",
+      "4 siung bawang merah",
+      "2 siung bawang putih",
+      "1 butir kemiri",
+      "1/2 ruas lengkuas",
+      "1 ruas kencur",
+      "1/2 ruas jahe",
+      "1/2 ruas kunyit",
+      "2 buah cabe merah keriting (aku pakai 5)",
+      "1/3 sdt ketumbar",
+      "Bumbu Cemplung",
+      "2 lbr daun salam",
+      "2 lbr daun jeruk",
+      "1 batang sereh"
+    ],
+    "langkah": [
+      "Marinasi ikan kemudian goreng. Tiriskan.",
+      "Haluskan bumbu, dan tumis sampai harum.",
+      "Masukan bumbu cemplung dan air asam. Tambahkan santan gula, garam, merica dan sasoning lainnya.",
+      "Tambahkan ikan dan cabe rawit. Jangan di aduk-aduk agar ikan tidak hancur. Masak sampai kuahnya menyusut. Dan bumbunya meresap.",
+      "Terakhir tambahkan kemangi jika ada."
+    ],
+    "tips": [],
+    "sumber": [
+      {
+        "label": "Cookpad",
+        "url": "https://cookpad.com/id/resep/27008320?ref=search&search_term=makanan+tradisional"
+      }
+    ],
+    "statusKonten": "siap",
+    "kontributor": {
+      "nama": "Dapur Ummeh"
+    }
   }
 ]
