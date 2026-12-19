@@ -290,5 +290,34 @@
       }
     ],
     "statusKonten": "siap"
+  },
+  {
+    "id": "wadwadwa",
+    "judul": "wadwadwa",
+    "asal": "dwadwad",
+    "kategori": "Kudapan Panggang",
+    "deskripsi": "djwakldjwakldjwakldjwakldwjakldjwakl",
+    "gambar": null,
+    "waktuMenit": 55,
+    "porsi": "3",
+    "bahan": [
+      "dwadwa",
+      "dwadwa",
+      "dwadwa",
+      "dwadwa",
+      "dwadwa",
+      "dwa"
+    ],
+    "langkah": [
+      "dwadwadwadwa",
+      "dwadawdwadwadwadaw",
+      "dwadwaaadwadwa"
+    ],
+    "tips": [],
+    "sumber": [],
+    "statusKonten": "siap",
+    "kontributor": {
+      "nama": "dwadwadw"
+    }
   }
 ]
