@@ -238,6 +238,17 @@ export function DaftarIsi() {
           </section>
 
           <Link
+            to="/kirim-resep"
+            className="group flex items-center justify-between gap-3 rounded-[1.75rem] border border-daun/25 bg-daun-muda/40 p-5 text-sm font-semibold text-daun-tua transition-colors hover:bg-daun-muda/70"
+          >
+            Punya resep? Kirim kontribusi
+            <ArrowUpRight
+              className="size-4 text-daun transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+
+          <Link
             to="/tentang"
             className="group flex items-center justify-between gap-3 rounded-[1.75rem] border border-border bg-kertas p-5 text-sm font-semibold text-daun-tua transition-colors hover:border-daun/25 hover:bg-daun-muda/30"
           >

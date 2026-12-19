@@ -67,6 +67,15 @@ export function isResep(value: unknown): value is Resep {
   if (!isStringArray(value.tips)) return false
   if (!isSumberArray(value.sumber)) return false
   if (!isStatusKonten(value.statusKonten)) return false
+  if (value.kontributor !== undefined) {
+    if (
+      !isRecord(value.kontributor) ||
+      typeof value.kontributor.nama !== 'string' ||
+      value.kontributor.nama.trim().length === 0
+    ) {
+      return false
+    }
+  }
   return true
 }
 

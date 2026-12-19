@@ -8,6 +8,7 @@ import { DataProvider } from "@/lib/DataProvider";
 import { bersihkanChecklistUsang, muatData, resepTerbit } from "@/lib/data";
 import { DaftarIsi } from "@/pages/DaftarIsi";
 import { DetailResep } from "@/pages/DetailResep";
+import { KirimResep } from "@/pages/KirimResep";
 import { Sampul } from "@/pages/Sampul";
 import { Tentang } from "@/pages/Tentang";
 import { TidakDitemukan } from "@/pages/TidakDitemukan";
@@ -145,6 +146,7 @@ function App() {
             <Route path="/" element={<Sampul />} />
             <Route path="/daftar-isi" element={<DaftarIsi />} />
             <Route path="/resep/:id" element={<DetailResep />} />
+            <Route path="/kirim-resep" element={<KirimResep />} />
             <Route path="/tentang" element={<Tentang />} />
             <Route path="*" element={<TidakDitemukan />} />
           </Routes>

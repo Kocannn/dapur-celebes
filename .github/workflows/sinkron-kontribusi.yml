@@ -1,0 +1,32 @@
+name: Sinkronisasi PR Kontribusi
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'public/recipes.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: sinkron-kontribusi
+  cancel-in-progress: false
+
+jobs:
+  sinkron:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sinkronkan PR kontribusi dengan main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sinkron-kontribusi.mjs

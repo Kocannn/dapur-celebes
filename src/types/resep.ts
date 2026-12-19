@@ -15,6 +15,10 @@ export interface Sumber {
   url: string
 }
 
+export interface Kontributor {
+  nama: string
+}
+
 export interface Resep {
   id: string
   judul: string
@@ -29,6 +33,7 @@ export interface Resep {
   tips: string[]
   sumber: Sumber[]
   statusKonten: StatusKonten
+  kontributor?: Kontributor
 }
 
 export interface HampersVarian {

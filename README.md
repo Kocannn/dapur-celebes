@@ -21,6 +21,7 @@ npm run preview    # Pratinjau hasil build produksi lokal
 - `public/sitemap.xml` — sitemap statis rute terbit.
 - `public/ilustrasi/` — ilustrasi pengganti resmi selama foto asli belum tersedia.
 - `scripts/validate-resep.mjs` — skrip validasi data sebelum deploy.
+- `netlify/functions/kirim-resep.mts` — endpoint kontribusi resep tanpa login (membuat Pull Request ke GitHub untuk di-ACC admin; lihat [Panduan Pengelola](docs/panduan-pengelola.md#6-kontribusi-resep-dari-pengunjung-tanpa-login)).
 
 ## Dokumentasi Pengelola
 

@@ -5,6 +5,7 @@ import {
   Lightbulb,
   List,
   MapPin,
+  User,
   Users,
 } from 'lucide-react'
 import { ChecklistBahan } from '@/components/ChecklistBahan'
@@ -141,6 +142,12 @@ export function DetailResep() {
                 <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
                   <Users className="size-4 text-daun" aria-hidden="true" />
                   {resep.porsi}
+                </span>
+              )}
+              {resep.kontributor && (
+                <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <User className="size-4 text-daun" aria-hidden="true" />
+                  Dikirim oleh {resep.kontributor.nama}
                 </span>
               )}
             </div>
@@ -281,7 +288,7 @@ export function DetailResep() {
                       className="mt-2.5 size-1.5 shrink-0 rounded-full bg-emas"
                       aria-hidden="true"
                     />
-                    {ref.url ? (
+                    {/^https?:\/\//i.test(ref.url) ? (
                       <a
                         href={ref.url}
                         target="_blank"

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 const NAVIGASI = [
   { ke: "/", label: "Beranda", akhir: true },
   { ke: "/daftar-isi", label: "Daftar Isi" },
+  { ke: "/kirim-resep", label: "Kirim Resep" },
   { ke: "/tentang", label: "Tentang" },
 ] as const;
 

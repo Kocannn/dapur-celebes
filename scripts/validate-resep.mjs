@@ -86,8 +86,14 @@ if (recipes !== null) {
       if (typeof resep.deskripsi !== 'string') {
         errors.push(`Entri ${label}: field "deskripsi" wajib string.`)
       }
-      if (resep.gambar !== null && typeof resep.gambar !== 'string') {
-        errors.push(`Entri ${label}: field "gambar" harus string atau null.`)
+      if (resep.gambar !== null) {
+        if (typeof resep.gambar !== 'string') {
+          errors.push(`Entri ${label}: field "gambar" harus string atau null.`)
+        } else if (!resep.gambar.startsWith('/')) {
+          errors.push(
+            `Entri ${label}: field "gambar" harus berupa path lokal diawali "/".`
+          )
+        }
       }
       if (
         resep.waktuMenit !== null &&
@@ -129,12 +135,26 @@ if (recipes !== null) {
             s &&
             typeof s === 'object' &&
             typeof s.label === 'string' &&
-            typeof s.url === 'string'
+            typeof s.url === 'string' &&
+            (s.url === '' || /^https?:\/\//i.test(s.url))
         )
       ) {
         errors.push(
-          `Entri ${label}: field "sumber" harus array of { label, url }.`
+          `Entri ${label}: field "sumber" harus array of { label, url } dengan url kosong atau diawali http(s)://.`
         )
+      }
+      if (resep.kontributor !== undefined) {
+        if (
+          !resep.kontributor ||
+          typeof resep.kontributor !== 'object' ||
+          Array.isArray(resep.kontributor) ||
+          typeof resep.kontributor.nama !== 'string' ||
+          resep.kontributor.nama.trim() === ''
+        ) {
+          errors.push(
+            `Entri ${label}: field "kontributor" harus objek { nama } dengan nama tidak kosong.`
+          )
+        }
       }
       if (!STATUS_VALID.has(resep.statusKonten)) {
         errors.push(
