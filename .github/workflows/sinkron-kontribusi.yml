@@ -3,9 +3,9 @@ name: Sinkronisasi PR Kontribusi
 on:
   push:
     branches:
-      - main
+      - master
     paths:
-      - 'public/recipes.json'
+      - "public/recipes.json"
   workflow_dispatch:
 
 permissions:
