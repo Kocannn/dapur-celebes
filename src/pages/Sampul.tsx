@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, BookOpen, Leaf } from "lucide-react";
 import { KartuResep } from "@/components/KartuResep";
@@ -7,6 +8,35 @@ import { useDataEbook } from "@/lib/data-context";
 import { useMetaHalaman } from "@/lib/useMetaHalaman";
 import { cn } from "@/lib/utils";
 
+const QUERY_4_KOLOM = "(min-width: 1680px)";
+const QUERY_3_KOLOM = "(min-width: 1280px)";
+
+function hitungJumlahCuplikan(): number {
+  if (typeof window === "undefined") return 3;
+  if (window.matchMedia(QUERY_4_KOLOM).matches) return 4;
+  if (window.matchMedia(QUERY_3_KOLOM).matches) return 3;
+  return 2;
+}
+
+function langgananBreakpoint(onChange: () => void): () => void {
+  const mql4 = window.matchMedia(QUERY_4_KOLOM);
+  const mql3 = window.matchMedia(QUERY_3_KOLOM);
+  mql4.addEventListener("change", onChange);
+  mql3.addEventListener("change", onChange);
+  return () => {
+    mql4.removeEventListener("change", onChange);
+    mql3.removeEventListener("change", onChange);
+  };
+}
+
+function useJumlahCuplikan(): number {
+  return useSyncExternalStore(
+    langgananBreakpoint,
+    hitungJumlahCuplikan,
+    () => 3,
+  );
+}
+
 export function Sampul() {
   const { daftarResep, site } = useDataEbook();
   useMetaHalaman(site.judul, site.deskripsiSitus);
@@ -14,7 +44,11 @@ export function Sampul() {
   const jumlahResep = daftarResep.length;
   const jumlahAsal = new Set(daftarResep.map((r) => r.asal)).size;
   const jumlahKategori = new Set(daftarResep.map((r) => r.kategori)).size;
-  const cuplikan = daftarResep.slice(0, 3);
+  const jumlahCuplikan = useJumlahCuplikan();
+  const cuplikan = daftarResep
+    .map((resep, idx) => ({ resep, nomor: idx + 1 }))
+    .reverse()
+    .slice(0, jumlahCuplikan);
   const gambarSampul = site.gambarSampul ?? "/ilustrasi/sampul.svg";
 
   return (
@@ -115,7 +149,7 @@ export function Sampul() {
           <section aria-labelledby="cuplikan-resep" className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
               <div className="space-y-2">
-                <p className="eyebrow">Pilihan dari dapur</p>
+                <p className="eyebrow">Terbaru dari dapur</p>
                 <h2
                   id="cuplikan-resep"
                   className="font-display text-3xl font-semibold tracking-[-0.02em] text-daun-tua sm:text-4xl"
@@ -135,9 +169,9 @@ export function Sampul() {
               </Link>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
-              {cuplikan.map((resep, idx) => (
-                <KartuResep key={resep.id} resep={resep} nomor={idx + 1} />
+            <div className="grid gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3 min-[1680px]:grid-cols-4">
+              {cuplikan.map(({ resep, nomor }) => (
+                <KartuResep key={resep.id} resep={resep} nomor={nomor} />
               ))}
             </div>
 
