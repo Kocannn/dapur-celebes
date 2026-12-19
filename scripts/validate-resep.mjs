@@ -14,6 +14,7 @@ const STATUS_VALID = new Set(['siap', 'perlu-konfirmasi', 'belum-lengkap'])
 const JUMLAH_KANONIK = {
   'tobaro-dange-sagu': { bahan: 4, langkah: 6 },
   'tobaro-dange-ketan-hitam': { bahan: 6, langkah: 5 },
+  'sup-ubi-khas-palu': { bahan: 22, langkah: 7 },
   'bubur-kaili': { bahan: 11, langkah: 7 },
   'bolu-paranggi': { bahan: 9, langkah: 10 },
   sarabba: { bahan: 9, langkah: 10 },
@@ -34,6 +35,10 @@ function bacaJson(relPath) {
     errors.push(`Gagal membaca atau mem-parse ${relPath}: ${err.message}`)
     return null
   }
+}
+
+function isObj(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 }
 
 const recipes = bacaJson('public/recipes.json')
@@ -155,17 +160,12 @@ if (recipes !== null) {
 
       if (resep.statusKonten === 'perlu-konfirmasi') {
         warnings.push(
-          `PERINGATAN [${label}]: statusKonten masih "perlu-konfirmasi" (teks langkah sementara — ganti dari Resep_Seed.pdf lalu ubah ke "siap").`
+          `PERINGATAN [${label}]: statusKonten masih "perlu-konfirmasi" (teks langkah sementara — ganti dari Resep Seed.docx lalu ubah ke "siap").`
         )
       }
 
       if (resep.id === 'sup-ubi-khas-palu') {
         supUbiDitemukan = true
-        if (resep.statusKonten !== 'belum-lengkap') {
-          errors.push(
-            'Entri sup-ubi-khas-palu wajib berstatus "belum-lengkap" sampai isi asli tersedia.'
-          )
-        }
       }
 
       const kanonik = JUMLAH_KANONIK[resep.id]
@@ -185,7 +185,7 @@ if (recipes !== null) {
 
     if (!supUbiDitemukan) {
       errors.push(
-        'Entri "sup-ubi-khas-palu" wajib tercatat di public/recipes.json dengan status "belum-lengkap".'
+        'Entri "sup-ubi-khas-palu" wajib tercatat di public/recipes.json.'
       )
     }
   }
@@ -201,8 +201,87 @@ if (site !== null) {
     if (typeof site.namaProyek !== 'string' || site.namaProyek.trim() === '') {
       errors.push('site.json: field "namaProyek" wajib diisi.')
     }
-    if (!site.tentang || typeof site.tentang !== 'object') {
+    if (!isObj(site.tentang)) {
       errors.push('site.json: objek "tentang" wajib ada.')
+    } else {
+      const isi = site.tentang.isiHampers
+      if (!isObj(isi)) {
+        errors.push('site.json: tentang.isiHampers wajib ada.')
+      } else {
+        if (typeof isi.ringkasan !== 'string' || isi.ringkasan.trim() === '') {
+          errors.push('site.json: tentang.isiHampers.ringkasan wajib diisi.')
+        }
+
+        const cookies = isi.cookies
+        if (!isObj(cookies)) {
+          errors.push('site.json: tentang.isiHampers.cookies wajib ada.')
+        } else {
+          if (
+            typeof cookies.judul !== 'string' ||
+            cookies.judul.trim() === ''
+          ) {
+            errors.push(
+              'site.json: tentang.isiHampers.cookies.judul wajib diisi.'
+            )
+          }
+          if (
+            !Array.isArray(cookies.pilihan) ||
+            !cookies.pilihan.every(
+              (pilihan) => typeof pilihan === 'string' && pilihan.trim() !== ''
+            )
+          ) {
+            errors.push(
+              'site.json: tentang.isiHampers.cookies.pilihan harus array of string tidak kosong.'
+            )
+          }
+          if (
+            typeof cookies.gambar !== 'string' ||
+            cookies.gambar.trim() === ''
+          ) {
+            errors.push(
+              'site.json: tentang.isiHampers.cookies.gambar wajib diisi.'
+            )
+          }
+          if (
+            cookies.catatanGambar !== undefined &&
+            typeof cookies.catatanGambar !== 'string'
+          ) {
+            errors.push(
+              'site.json: tentang.isiHampers.cookies.catatanGambar harus string bila diisi.'
+            )
+          }
+        }
+
+        const gulaSemut = isi.gulaSemut
+        if (!isObj(gulaSemut)) {
+          errors.push('site.json: tentang.isiHampers.gulaSemut wajib ada.')
+        } else {
+          if (
+            typeof gulaSemut.judul !== 'string' ||
+            gulaSemut.judul.trim() === ''
+          ) {
+            errors.push(
+              'site.json: tentang.isiHampers.gulaSemut.judul wajib diisi.'
+            )
+          }
+          if (
+            !Array.isArray(gulaSemut.varian) ||
+            gulaSemut.varian.length === 0 ||
+            !gulaSemut.varian.every(
+              (varian) =>
+                isObj(varian) &&
+                typeof varian.nama === 'string' &&
+                varian.nama.trim() !== '' &&
+                typeof varian.gambar === 'string' &&
+                varian.gambar.trim() !== ''
+            )
+          ) {
+            errors.push(
+              'site.json: tentang.isiHampers.gulaSemut.varian harus array of { nama, gambar }.'
+            )
+          }
+        }
+      }
     }
     if (!site.kontak || typeof site.kontak !== 'object') {
       errors.push('site.json: objek "kontak" wajib ada.')

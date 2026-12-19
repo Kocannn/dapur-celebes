@@ -31,6 +31,25 @@ export interface Resep {
   statusKonten: StatusKonten
 }
 
+export interface HampersVarian {
+  nama: string
+  gambar: string
+}
+
+export interface IsiHampers {
+  ringkasan: string
+  cookies: {
+    judul: string
+    pilihan: string[]
+    gambar: string
+    catatanGambar?: string
+  }
+  gulaSemut: {
+    judul: string
+    varian: HampersVarian[]
+  }
+}
+
 export interface SiteData {
   judul: string
   subjudul: string
@@ -42,6 +61,7 @@ export interface SiteData {
     bagea: string
     gulaSemut: string
     alasanEbook: string
+    isiHampers: IsiHampers
     caraPesan: string
     terimaKasih: string
   }
